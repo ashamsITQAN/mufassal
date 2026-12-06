@@ -146,6 +146,13 @@ a.tbtn.work{text-decoration:none;color:var(--accent);white-space:nowrap}
 .hm .fi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;margin:0 0 5px}
 .hm .fnn,sup.fn{color:var(--accent);font-weight:700;font-family:var(--f-body)}
 .hm .fnn{min-width:1.6em;height:1.6em;line-height:1.6em;border:1px solid var(--accent);border-radius:50%;text-align:center;font-size:11.5px}
+.hm a.fnn{text-decoration:none}
+.hm a.fnn:hover,.hm a.fnn:focus-visible{background:var(--accent);color:var(--surface)}
+a.fnl{color:var(--accent);text-decoration:none;padding:0 2px;border-radius:4px}
+a.fnl:hover,a.fnl:focus-visible{background:var(--accent);color:var(--surface)}
+.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,35%{background:color-mix(in srgb,var(--accent) 22%,transparent);outline:2px solid var(--accent)}100%{background:transparent;outline:2px solid transparent}}
+@media (prefers-reduced-motion: reduce){.flash{animation:none;outline:2px solid var(--accent)}}
 sup.fn{font-size:.85em;margin-inline-start:3px;vertical-align:super;line-height:0}
 .ayjump{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .ayjump select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:3px 6px;color:var(--ink);font:inherit}
@@ -300,9 +307,13 @@ function hmItems(A){
   return out;
 }
 const fnAt=(H,at)=>H.filter(o=>o.at===at).map(o=>o.n);
-const fnSup=ns=>ns.length?`<sup class="fn" title="انظر الهامش رقم ${ns.map(fnD).join(' و')}">${ns.map(fnD).join('، ')}</sup>`:'';
+/* تفاعلي: في الموقع (H.pre معرّف الآية) الرقم في النص رابط إلى بنده في الهامش، ورقم البند رابط يرجع إلى موضعه في النص */
+const fnTip=o=>{const s=o.t.replace(/[{}]/g,''); return esc(s.length>170?s.slice(0,170)+'…':s);};
+const fnSup=(H,at)=>{const L=H.filter(o=>o.at===at); if(!L.length) return '';
+  const one=o=>H.pre?`<a class="fnl" href="#fn-${H.pre}-${o.n}" id="fr-${H.pre}-${o.n}" aria-label="الهامش ${fnD(o.n)}" title="${fnTip(o)}">${fnD(o.n)}</a>`:fnD(o.n);
+  return `<sup class="fn">${L.map(one).join('، ')}</sup>`;};
 const fnTxt=ns=>ns.length?' ('+ns.map(fnD).join('، ')+')':'';
-const hmHtml=H=>H.length?`<div class="hm"><h3>الهامش</h3>${H.map(o=>`<p class="fi"><span class="fnn">${fnD(o.n)}</span><span>${braces(o.t)}</span></p>`).join('')}</div>`:'';
+const hmHtml=H=>H.length?`<div class="hm"><h3>الهامش</h3>${H.map(o=>`<p class="fi" id="${H.pre?`fn-${H.pre}-${o.n}`:''}">${H.pre?`<a class="fnn" href="#fr-${H.pre}-${o.n}" aria-label="رجوع إلى موضع الهامش ${fnD(o.n)} في الأحكام" title="رجوع إلى موضعه في الأحكام">${fnD(o.n)}</a>`:`<span class="fnn">${fnD(o.n)}</span>`}<span>${braces(o.t)}</span></p>`).join('')}</div>`:'';
 
 const D=window.MUFASSAL_DATA;
 let cur=1, off=new Set();
@@ -325,7 +336,7 @@ function counts(s){const c={}; for(const a of D.ay[s-1]) for(const [,P] of a[1])
 function segs(P,filt){const out=[];let k0=null;for(const [pre,idx] of P){const ts=idx.filter(r=>!filt||!off.has(D.cats[r]));if(!ts.length)continue;if(!k0)k0=D.cats[ts[0]];out.push(braces(pre)+ts.map((r,i)=>{const t=D.rules[r];return (i?(/^(?:\u0627\u0644\u0631\u0627\u0621 \u0645|\u064a\u064e\u062d\u0652\u0630\u0631|[\u064a\u062a]\u064f|\u064a\u062c\u0648\u0632|\u062a\u0633\u0642\u0637|\u062a\u062b\u0628\u062a|\u064a\u062c\u0628|\u0639\u0646\u062f \u0627\u0644\u0648\u0642\u0641|\u0625\u0630\u0627 \u0648\u0642\u0641|\u0627\u0644\u0648\u0642\u0641 \u0639\u0644\u064a\u0647\u0627|\u064a\u0646\u0628\u063a\u064a|\u064a\u062d\u0630\u0631 \u0627\u0644\u0642\u0627\u0631\u0626|\u064a\u0644\u0627\u062d\u0638|\u064a\u062a\u0646\u0628\u0647)/.test(t)?' \u0648':'\u060C \u062B\u0645 '):'')+braces(t);}).join(''));}return [out,k0];}
 function lineBody(w,P,filt){const [s,k]=segs(P,filt);if(!s.length)return null;return [`${w?`<span class="w">${esc(w)}</span>: `:''}${s.map((x,i)=>(i?(/^\u062B\u0645/.test(x)?'\u060C ':' '):'')+x).join('')}.`,k];}
 function rulesHtml(items,H){
-  const li=items.map(([w,P],j)=>{const b=lineBody(w,P,true);return b?`<li style="--cc:var(--c-${b[1]})"><span class="dot" title="${CATS[b[1]]}"></span><span>${b[0]}${fnSup(fnAt(H||[],j))}</span></li>`:'';}).join('');
+  const li=items.map(([w,P],j)=>{const b=lineBody(w,P,true);return b?`<li style="--cc:var(--c-${b[1]})"><span class="dot" title="${CATS[b[1]]}"></span><span>${b[0]}${fnSup(H||[],j)}</span></li>`:'';}).join('');
   return li?`<ul class="rl">${li}</ul>`:'<p class="empty">لا أحكام ظاهرة ضمن التصنيفات المختارة.</p>';
 }
 function render(){
@@ -335,7 +346,7 @@ function render(){
   $('#view').innerHTML=`<div class="shead"><div><h2>سورة ${S[0]}</h2><div class="meta">رقم ${s} · ${S[1]} آية · ${Object.values(c).reduce((x,y)=>x+y,0)} حكم</div><label class="ayjump">الآية <select id="ayaSel" aria-label="انتقل إلى الآية">${Array.from({length:S[1]},(_,i)=>`<option value="${i+1}"${i+1===ta?' selected':''}>${i+1}</option>`).join('')}</select></label></div><div class="legend" id="legend">${legend}</div></div>
    <div class="note"><p>هذه الأحكام مستخرجة آليًا من ضبط المصحف على منهج كتاب «أحكام التجويد في كلمات العزيز الحميد» للشيخ أحمد الطويل، وليست من كلامه.</p>
    <p>القراءة المفترضة: الوصل داخل الآية والوقف على رأسها، مع ذكر ما يتغير عند الوقف على علامات الوقف. الكلمات بين الأقواس بالرسم الإملائي.</p></div>
-   ${D.ay[s-1].map((a,i)=>{const H=hmItems(a); return `<article class="ay${i+1===ta?' target':''}" id="s${s}-a${i+1}"><div class="ayt"><a class="num" href="#s${s}-a${i+1}" title="رابط الآية">${i+1}</a><div class="qt">${esc(a[0])}</div></div><div class="col"><div class="colh"><h3>أحكام التجويد الواردة في الآية${fnSup(fnAt(H,-1))}</h3><div class="btns"><button class="sug shr" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button><button class="sug" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>اقترح تعديل المحتوى</button></div></div>${rulesHtml(a[1],H)}</div>${hmHtml(H)}</article>`;}).join('')}`;
+   ${D.ay[s-1].map((a,i)=>{const H=hmItems(a); H.pre=`s${s}-a${i+1}`; return `<article class="ay${i+1===ta?' target':''}" id="s${s}-a${i+1}"><div class="ayt"><a class="num" href="#s${s}-a${i+1}" title="رابط الآية">${i+1}</a><div class="qt">${esc(a[0])}</div></div><div class="col"><div class="colh"><h3>أحكام التجويد الواردة في الآية${fnSup(H,-1)}</h3><div class="btns"><button class="sug shr" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button><button class="sug" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>اقترح تعديل المحتوى</button></div></div>${rulesHtml(a[1],H)}</div>${hmHtml(H)}</article>`;}).join('')}`;
   $('#ayaSel').onchange=e=>{location.hash=`s${s}-a${e.target.value}`;};
   $('#legend').onclick=e=>{const b=e.target.closest('.chip'); if(!b) return; const k=b.dataset.k; off.has(k)?off.delete(k):off.add(k); const y=scrollY; render(); scrollTo(0,y);};
   sideList(); $('#suraSel').value=s;
@@ -423,8 +434,8 @@ function pageAyat(p){const out=[];let [s,a]=PG[p-1];const end=PG[p];while(s<=114
 function ayPrint(s,a){
   const A=D.ay[s-1][a-1];
   const H=hmItems(A);
-  const li=A[1].map(([w,P],j)=>{const b=lineBody(w,P,false);return b?`<li style="--cc:var(--c-${b[1]})"><span class="dot"></span><span>${b[0]}${fnSup(fnAt(H,j))}</span></li>`:'';}).join('');
-  return `<article class="ay"><div class="ayt"><span class="num">${arD(a)}</span><div class="qt">${esc(A[0])}</div></div><div class="col"><h3>أحكام التجويد الواردة في الآية${fnSup(fnAt(H,-1))}</h3><ul class="rl">${li}</ul></div>${hmHtml(H)}</article>`;
+  const li=A[1].map(([w,P],j)=>{const b=lineBody(w,P,false);return b?`<li style="--cc:var(--c-${b[1]})"><span class="dot"></span><span>${b[0]}${fnSup(H,j)}</span></li>`:'';}).join('');
+  return `<article class="ay"><div class="ayt"><span class="num">${arD(a)}</span><div class="qt">${esc(A[0])}</div></div><div class="col"><h3>أحكام التجويد الواردة في الآية${fnSup(H,-1)}</h3><ul class="rl">${li}</ul></div>${hmHtml(H)}</article>`;
 }
 function printPdf(body,ref,link,title,ev){
   $('#printArea').innerHTML=`<div class="ph"><div><h1>المفصل في تجويد كلام الله المنزل</h1><span class="riw">برواية حفص عن عاصم</span></div><small>${BY}</small></div>
@@ -471,6 +482,16 @@ $('#conForm').addEventListener('submit',async e=>{
 if(new URLSearchParams(location.search).has('contact')) setTimeout(conOpen,0);
 function route(){const m=location.hash.match(/^#s(\d+)(?:-a(\d+))?$/); if(m) cur=Math.min(114,Math.max(1,+m[1])); render();}
 addEventListener('hashchange',route);
+/* التنقل بين الرقم في النص وبنده في الهامش دون تغيير رابط الصفحة */
+$('#view').addEventListener('click',e=>{
+  const l=e.target.closest('a.fnl,a.fnn'); if(!l) return;
+  e.preventDefault();
+  const el=document.getElementById(l.getAttribute('href').slice(1)); if(!el) return;
+  const box=el.closest('.fi,li,h3')||el;
+  box.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+  (el.matches('a')?el:el.querySelector('a.fnn')||el).focus({preventScroll:true});
+});
 $('#suraSel').innerHTML=D.suras.map((s,i)=>`<option value="${i+1}">${i+1}. ${s[0]}</option>`).join('');
 route();
 </script>
