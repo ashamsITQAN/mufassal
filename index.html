@@ -51,7 +51,7 @@ button,input,select{font:inherit;color:inherit}
 .brand{display:flex;flex-direction:column;margin-inline-end:auto;min-width:0}
 .brand h1{font-family:var(--f-display);font-weight:700;font-size:21px;margin:0;color:var(--accent);line-height:1.4}
 .brand small{color:var(--muted);font-size:12px}
-.search{display:flex;gap:6px;flex:1 1 260px;max-width:440px}
+.search{display:flex;gap:6px;flex:1 1 260px;max-width:440px;min-width:0}
 .search input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 #suraSel{display:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
 .tbtn{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px}
@@ -90,6 +90,10 @@ main{min-width:0;padding:18px 16px 60px}
 .sug:hover{border-color:var(--accent)}
 .sug svg{width:14px;height:14px}
 .colh .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.dlg fieldset.kinds{border:1px solid var(--line);border-radius:8px;margin:0;padding:6px 12px 8px;min-width:0}
+.dlg fieldset.kinds legend{padding:0 4px;font-weight:700;font-size:14px}
+.dlg fieldset.kinds label{flex-direction:row;align-items:center;gap:8px;margin:5px 0;font-weight:400;cursor:pointer}
+.dlg fieldset.kinds input{width:18px;height:18px;margin:0;padding:0;flex:none;accent-color:var(--accent)}
 .shr-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .shr-acts .tbtn{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px}
 .shr-acts svg{width:16px;height:16px}
@@ -138,7 +142,7 @@ a.tbtn.work{text-decoration:none;color:var(--accent);white-space:nowrap}
 .dlg .pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .dlg .msg{border-radius:8px;padding:8px 12px;font-size:14px;background:var(--soft)}
 .dlg .msg.err{border-inline-start:4px solid #c03a2b}
-.dlg .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.dlg .hp{position:absolute;inset-inline-start:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hm{border-top:1px dashed var(--line);padding:8px 16px 12px;font-size:13.5px;color:var(--muted);white-space:pre-wrap;line-height:1.85}
 .hm h3{font-size:11.5px;color:var(--muted);margin:0 0 4px;font-weight:700}
 .hm b{color:var(--hl);font-weight:600}
@@ -172,6 +176,11 @@ sup.fn{font-size:.85em;margin-inline-start:3px;vertical-align:super;line-height:
   .top{position:static}
   #suraSel{display:block;flex:1 1 160px}
   .qt{font-size:24px}
+}
+@media (max-width:560px){
+  .colh{flex-direction:column;align-items:stretch}
+  .colh .btns{justify-content:flex-start}
+  .sug{padding:4px 10px}
 }
 </style>
 <!-- Google Analytics: عدد الزيارات والبلاد -->
@@ -233,6 +242,31 @@ sup.fn{font-size:.85em;margin-inline-start:3px;vertical-align:super;line-height:
   <form id="sugDone" method="dialog" hidden>
     <h2>جزاك الله خيرًا</h2>
     <p class="msg" role="status">✓ وصل اقتراحك على الآية <span id="sugRef3"></span>، وسيُنظر فيه.</p>
+    <div class="acts"><button class="tbtn pri" value="ok">إغلاق</button></div>
+  </form>
+</dialog>
+<dialog class="dlg" id="repDlg" aria-labelledby="repTitle">
+  <form id="repForm" novalidate>
+    <h2 id="repTitle">الإبلاغ عن خطأ</h2>
+    <p class="ref" id="repRef"></p>
+    <p>رأيت خطأً في هذه الآية أو في عرضها؟ صِفه لي باختصار، وسأراجعه إن شاء الله.</p>
+    <fieldset class="kinds"><legend>نوع الخطأ</legend>
+      <label><input type="radio" name="kind" value="في حكم من أحكام التجويد" checked> في حكم من أحكام التجويد</label>
+      <label><input type="radio" name="kind" value="في الهامش"> في الهامش</label>
+      <label><input type="radio" name="kind" value="في نص الآية أو رسمها"> في نص الآية أو رسمها</label>
+      <label><input type="radio" name="kind" value="في عرض الموقع أو عمله"> في عرض الموقع أو عمله</label>
+      <label><input type="radio" name="kind" value="غير ذلك"> غير ذلك</label>
+    </fieldset>
+    <label>ما الخطأ؟ <small>اذكر الكلمة أو السطر إن أمكن</small><textarea name="detail" required maxlength="3000"></textarea></label>
+    <label>اسمك <small>اختياري</small><input name="name" autocomplete="name" maxlength="120"></label>
+    <label>وسيلة للتواصل معك <small>اختياري: بريد أو هاتف، إن أحببت أن أرجع إليك</small><input name="contact" maxlength="200"></label>
+    <div class="hp" aria-hidden="true"><label>اترك هذا فارغًا <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="msg err" id="repErr" role="alert" hidden></p>
+    <div class="acts"><button class="tbtn pri" type="submit" id="repSend">إرسال البلاغ</button><button class="tbtn" type="button" id="repCancel">إلغاء</button></div>
+  </form>
+  <form id="repDone" method="dialog" hidden>
+    <h2>جزاك الله خيرًا</h2>
+    <p class="msg" role="status">✓ وصل بلاغك عن الآية <span id="repRef2"></span>، وسأراجعه إن شاء الله.</p>
     <div class="acts"><button class="tbtn pri" value="ok">إغلاق</button></div>
   </form>
 </dialog>
@@ -346,7 +380,7 @@ function render(){
   $('#view').innerHTML=`<div class="shead"><div><h2>سورة ${S[0]}</h2><div class="meta">رقم ${s} · ${S[1]} آية · ${Object.values(c).reduce((x,y)=>x+y,0)} حكم</div><label class="ayjump">الآية <select id="ayaSel" aria-label="انتقل إلى الآية">${Array.from({length:S[1]},(_,i)=>`<option value="${i+1}"${i+1===ta?' selected':''}>${i+1}</option>`).join('')}</select></label></div><div class="legend" id="legend">${legend}</div></div>
    <div class="note"><p>هذه الأحكام مستخرجة آليًا من ضبط المصحف على منهج كتاب «أحكام التجويد في كلمات العزيز الحميد» للشيخ أحمد الطويل، وليست من كلامه.</p>
    <p>القراءة المفترضة: الوصل داخل الآية والوقف على رأسها، مع ذكر ما يتغير عند الوقف على علامات الوقف. الكلمات بين الأقواس بالرسم الإملائي.</p></div>
-   ${D.ay[s-1].map((a,i)=>{const H=hmItems(a); H.pre=`s${s}-a${i+1}`; return `<article class="ay${i+1===ta?' target':''}" id="s${s}-a${i+1}"><div class="ayt"><a class="num" href="#s${s}-a${i+1}" title="رابط الآية">${i+1}</a><div class="qt">${esc(a[0])}</div></div><div class="col"><div class="colh"><h3>أحكام التجويد الواردة في الآية${fnSup(H,-1)}</h3><div class="btns"><button class="sug shr" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button><button class="sug" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>اقترح تعديل المحتوى</button></div></div>${rulesHtml(a[1],H)}</div>${hmHtml(H)}</article>`;}).join('')}`;
+   ${D.ay[s-1].map((a,i)=>{const H=hmItems(a); H.pre=`s${s}-a${i+1}`; return `<article class="ay${i+1===ta?' target':''}" id="s${s}-a${i+1}"><div class="ayt"><a class="num" href="#s${s}-a${i+1}" title="رابط الآية">${i+1}</a><div class="qt">${esc(a[0])}</div></div><div class="col"><div class="colh"><h3>أحكام التجويد الواردة في الآية${fnSup(H,-1)}</h3><div class="btns"><button class="sug shr" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button><button class="sug" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>اقترح تعديل المحتوى</button><button class="sug rep" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg>أبلغ عن خطأ</button></div></div>${rulesHtml(a[1],H)}</div>${hmHtml(H)}</article>`;}).join('')}`;
   $('#ayaSel').onchange=e=>{location.hash=`s${s}-a${e.target.value}`;};
   $('#legend').onclick=e=>{const b=e.target.closest('.chip'); if(!b) return; const k=b.dataset.k; off.has(k)?off.delete(k):off.add(k); const y=scrollY; render(); scrollTo(0,y);};
   sideList(); $('#suraSel').value=s;
@@ -372,7 +406,7 @@ function ayahText(s,a){
 }
 function sugShow(id){for(const f of ['sugIntro','sugForm','sugDone']) $('#'+f).hidden=f!==id;}
 $('#view').addEventListener('click',e=>{
-  const b=e.target.closest('.sug:not(.shr)'); if(!b) return;
+  const b=e.target.closest('.sug:not(.shr):not(.rep)'); if(!b) return;
   const s=+b.dataset.s,a=+b.dataset.a; sugAt={s,a};
   const ref=`سورة ${D.suras[s-1][0]}، الآية ${a}`;
   for(const id of ['sugRef1','sugRef2']) $('#'+id).innerHTML=`${ref}<span class="qa">${esc(D.ay[s-1][a-1][0])}</span>`;
@@ -404,6 +438,39 @@ $('#sugForm').addEventListener('submit',async e=>{
   }catch(x){
     err.textContent='تعذّر الإرسال الآن، وتعليقك ما زال محفوظًا في النموذج. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.'; err.hidden=false;
   }finally{btn.disabled=false; btn.textContent='إرسال الاقتراح';}
+});
+/* الإبلاغ عن خطأ: لأي زائر، بلا شروط، إلى البريد نفسه عبر Web3Forms */
+const repDlg=$('#repDlg'); let repAt=null;
+$('#view').addEventListener('click',e=>{
+  const b=e.target.closest('.rep'); if(!b) return;
+  const s=+b.dataset.s,a=+b.dataset.a; repAt={s,a};
+  const ref=`سورة ${D.suras[s-1][0]}، الآية ${a}`;
+  $('#repRef').innerHTML=`${ref}<span class="qa">${esc(D.ay[s-1][a-1][0])}</span>`; $('#repRef2').textContent=ref;
+  $('#repErr').hidden=true; $('#repForm').hidden=false; $('#repDone').hidden=true; repDlg.showModal(); $('#repForm [name=detail]').focus();
+});
+$('#repCancel').onclick=()=>repDlg.close();
+$('#repForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target, err=$('#repErr'), btn=$('#repSend');
+  const v=k=>(f.elements[k].value||'').trim();
+  if(!v('detail')){err.textContent='يُرجى وصف الخطأ.'; err.hidden=false; f.elements.detail.focus(); return;}
+  const done=()=>{f.elements.detail.value=''; f.hidden=true; $('#repDone').hidden=false; $('#repDone button').focus();};
+  if(v('website')){done(); return;}
+  const {s,a}=repAt, ref=`${D.suras[s-1][0]} ${a}`;
+  const link=location.href.split('#')[0]+`#s${s}-a${a}`;
+  btn.disabled=true; btn.textContent='جارٍ الإرسال…'; err.hidden=true;
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+      access_key:W3F_KEY, subject:`المفصل: بلاغ عن خطأ ${v('kind')} — ${ref}`, from_name:'المفصل في تجويد كلام الله المنزل',
+      'الآية':ref, 'رابط الآية':link, 'نوع الخطأ':v('kind'), 'وصف الخطأ':v('detail'), 'الاسم':v('name')||'لم يُذكر',
+      'وسيلة التواصل':v('contact')||'لم تُذكر', 'المتصفح':navigator.userAgent, 'نص الآية':D.ay[s-1][a-1][0], 'المحتوى الحالي للآية':ayahText(s,a), botcheck:''
+    })});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.success) throw new Error(j.message||r.status);
+    done(); track('report',s,a);
+  }catch(x){
+    err.textContent='تعذّر الإرسال الآن، وما كتبته ما زال في النموذج. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.'; err.hidden=false;
+  }finally{btn.disabled=false; btn.textContent='إرسال البلاغ';}
 });
 /* مشاركة الآية: نص، أو رابط، أو PDF من نافذة الطباعة بتنسيق الموقع نفسه */
 const track=(n,s,a)=>{try{window.gtag&&gtag('event',n,{ayah:`${s}:${a}`,surah:D.suras[s-1][0]});}catch(_){}};
