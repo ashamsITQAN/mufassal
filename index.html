@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="أحمد محمود شمس">
-<meta name="copyright" content="© ٢٠٢٦ أحمد محمود شمس. جميع الحقوق محفوظة.">
+<meta name="copyright" content="حقوق النشر محفوظة لكل مسلم، بشرط التواصل مع المعدّ أحمد محمود شمس قبل النشر.">
 <meta name="robots" content="noai, noimageai">
 <title>المفصل في تجويد كلام الله المنزل — برواية حفص عن عاصم</title>
 <meta name="description" content="أحكام التجويد مفصّلة لكل آية من آيات المصحف الشريف برواية حفص عن عاصم. إعداد: أحمد محمود شمس، معلّم قرآن ومجاز في رواية حفص عن عاصم.">
@@ -95,6 +95,9 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.45)}
 .dlg [hidden]{display:none}
 .foot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;text-align:center;padding:14px 16px;line-height:1.9}
 .foot b{color:var(--ink)}
+.foot a{color:var(--accent)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit}
+a.tbtn.work{text-decoration:none;color:var(--accent);white-space:nowrap}
 .brand small.by{color:var(--ink);font-size:13px;font-weight:700}
 .brand small.riw{color:var(--accent);font-size:15px;font-weight:700;margin-top:-2px}
 .dlg h2{font-family:var(--f-display);font-weight:700;font-size:19px;margin:0;color:var(--accent)}
@@ -143,6 +146,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.45)}
       <input id="q" type="search" placeholder="ابحث عن كلمة أو حكم في القرآن كله… مثل: إقلاب، الصراط" aria-label="بحث">
       <button class="tbtn" type="submit">بحث</button>
     </form>
+    <a class="tbtn work" href="work.html">عملي في هذا المشروع</a>
   </div>
 </header>
 <div class="layout">
@@ -153,9 +157,9 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.45)}
   <main><div class="wrap" id="view"></div></main>
 </div>
 <footer class="foot">
-  إعداد: أحمد محمود شمس، معلّم قرآن ومجاز في رواية حفص عن عاصم<br>
-  <b>© ٢٠٢٦ أحمد محمود شمس. جميع حقوق النسخ والنشر محفوظة.</b><br>
-  لا يجوز نسخ محتوى «المفصل في تجويد كلام الله المنزل» أو إعادة نشره أو استعماله في عمل آخر، كليًا أو جزئيًا، دون إذن كتابي من صاحب الحقوق.
+  إعداد: أحمد محمود شمس، معلّم قرآن ومجاز في رواية حفص عن عاصم · <a href="work.html">عملي في هذا المشروع</a><br>
+  <b>حقوق النشر محفوظة لكل مسلم.</b><br>
+  ومن أراد نشر محتوى «المفصل في تجويد كلام الله المنزل» أو استعماله في موقع أو تطبيق أو عمل آخر، فليتواصل معي قبل ذلك؛ لضمان وصول الإصلاحات والتعديلات والتحديثات إليه. <button class="linkbtn" type="button" id="contactOpen">تواصل معي</button>
 </footer>
 <dialog class="dlg" id="sugDlg" aria-labelledby="sugTitle">
   <form id="sugIntro" method="dialog">
@@ -188,6 +192,24 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.45)}
   <form id="sugDone" method="dialog" hidden>
     <h2>جزاك الله خيرًا</h2>
     <p class="msg" role="status">✓ وصل اقتراحك على الآية <span id="sugRef3"></span>، وسيُنظر فيه.</p>
+    <div class="acts"><button class="tbtn pri" value="ok">إغلاق</button></div>
+  </form>
+</dialog>
+<dialog class="dlg" id="conDlg" aria-labelledby="conTitle">
+  <form id="conForm" novalidate>
+    <h2 id="conTitle">تواصل معي</h2>
+    <p>من أراد نشر محتوى المفصل أو استعماله في موقع أو تطبيق أو عمل آخر، فليكتب لي هنا؛ لأتواصل معه وتصله الإصلاحات والتعديلات والتحديثات.</p>
+    <label>الاسم <input name="name" required autocomplete="name" maxlength="120"></label>
+    <label>وسيلة للتواصل معك <small>بريد أو هاتف، لأرجع إليك</small><input name="contact" required maxlength="200"></label>
+    <label>أين تريد نشر المحتوى؟ <small>اختياري: اسم الموقع أو التطبيق أو العمل ورابطه</small><input name="where" maxlength="300"></label>
+    <label>رسالتك <textarea name="message" required maxlength="5000"></textarea></label>
+    <div class="hp" aria-hidden="true"><label>اترك هذا فارغًا <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="msg err" id="conErr" role="alert" hidden></p>
+    <div class="acts"><button class="tbtn pri" type="submit" id="conSend">إرسال</button><button class="tbtn" type="button" id="conCancel">إلغاء</button></div>
+  </form>
+  <form id="conDone" method="dialog" hidden>
+    <h2>جزاك الله خيرًا</h2>
+    <p class="msg" role="status">✓ وصلت رسالتك، وسأتواصل معك إن شاء الله.</p>
     <div class="acts"><button class="tbtn pri" value="ok">إغلاق</button></div>
   </form>
 </dialog>
@@ -287,6 +309,33 @@ $('#sugForm').addEventListener('submit',async e=>{
     err.textContent='تعذّر الإرسال الآن، وتعليقك ما زال محفوظًا في النموذج. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.'; err.hidden=false;
   }finally{btn.disabled=false; btn.textContent='إرسال الاقتراح';}
 });
+/* تواصل معي: لطلب نشر المحتوى، عبر الخدمة نفسها */
+const conDlg=$('#conDlg');
+function conOpen(){$('#conErr').hidden=true; $('#conForm').hidden=false; $('#conDone').hidden=true; conDlg.showModal(); $('#conForm [name=name]').focus();}
+$('#contactOpen').onclick=conOpen;
+$('#conCancel').onclick=()=>conDlg.close();
+$('#conForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target, err=$('#conErr'), btn=$('#conSend');
+  const v=k=>f.elements[k].value.trim();
+  const miss=[['name','الاسم'],['contact','وسيلة التواصل'],['message','الرسالة']].filter(([k])=>!v(k));
+  if(miss.length){err.textContent='يُرجى كتابة: '+miss.map(m=>m[1]).join('، ')+'.'; err.hidden=false; f.elements[miss[0][0]].focus(); return;}
+  const done=()=>{f.hidden=true; $('#conDone').hidden=false;};
+  if(v('website')){done(); return;}
+  btn.disabled=true; btn.textContent='جارٍ الإرسال…'; err.hidden=true;
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+      access_key:W3F_KEY, subject:`المفصل: تواصل بشأن النشر من ${v('name')}`, from_name:'المفصل في تجويد كلام الله المنزل',
+      'الاسم':v('name'), 'وسيلة التواصل':v('contact'), 'مكان النشر':v('where')||'لم يُذكر', 'الرسالة':v('message'), botcheck:''
+    })});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.success) throw new Error(j.message||r.status);
+    f.elements.message.value=''; done();
+  }catch(x){
+    err.textContent='تعذّر الإرسال الآن، ورسالتك ما زالت محفوظة في النموذج. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.'; err.hidden=false;
+  }finally{btn.disabled=false; btn.textContent='إرسال';}
+});
+if(new URLSearchParams(location.search).has('contact')) setTimeout(conOpen,0);
 function route(){const m=location.hash.match(/^#s(\d+)(?:-a(\d+))?$/); if(m) cur=Math.min(114,Math.max(1,+m[1])); render();}
 addEventListener('hashchange',route);
 $('#suraSel').innerHTML=D.suras.map((s,i)=>`<option value="${i+1}">${i+1}. ${s[0]}</option>`).join('');
