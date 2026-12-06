@@ -265,6 +265,20 @@ const CATS={nun:'النون الساكنة والتنوين',mim:'الميم ا�
 const ORDER=Object.keys(CATS);
 const NOTES={"N1": "ودرجات التفخيم خمس مراتب: المرتبة الأولى المفتوح الذي بعده ألف مثل {قَالَ}، والثانية المفتوح الذي ليس بعده ألف مثل {خَلَقَ}، والثالثة المضموم مثل {قُلْ}، والرابعة الساكن، ويُلحق بحركة ما قبله: فبعد الفتح كالمفتوح مثل {يَقْطَعُونَ}، وبعد الضم كالمضموم مثل {يُخْرِجُ}، وبعد الكسر كالمكسور مثل {إِخْرَاجٍ}، والخامسة المكسور مثل {قِيلَ}، وهي أدنى مراتب التفخيم.", "N2": "حروف الاستعلاء سبعة يجمعها قولهم: (خُصَّ ضَغْطٍ قِظْ)، وهي: الخاء والصاد والضاد والغين والطاء والقاف والظاء. والاستعلاء لغةً: الارتفاع، واصطلاحًا: ارتفاع أقصى اللسان إلى الحنك الأعلى عند النطق بالحرف، فيخرج الحرف مفخمًا ممتلئًا صوته في الفم، وحروفه مفخمة دائمًا على اختلاف مراتبها.", "N3": "حروف الاستفال ما عدا حروف الاستعلاء السبعة، وهي اثنان وعشرون حرفًا. والاستفال لغةً: الانخفاض، واصطلاحًا: انخفاض أقصى اللسان عن الحنك الأعلى عند النطق بالحرف، فيخرج الحرف مرققًا، وحروفه مرققة دائمًا إلا الراء ولام اسم الجلالة في أحوال تفخيمهما، والألف تتبع ما قبلها تفخيمًا وترقيقًا.", "N4": "المد اللازم الكلمي المثقل: أن يقع بعد حرف المد في كلمة واحدة حرف مشدد، مثل {الْحَاقَّةُ} و{دَابَّةٍ}، وسُمي لازمًا للزوم سببه وصلًا ووقفًا ولزوم مده ست حركات عند جميع القراء، وكلميًا لاجتماع حرف المد والحرف المشدد في كلمة واحدة، ومثقلًا لأن الساكن فيه مدغم فيما بعده فيُنطق الحرف مشددًا.", "N5": "المد اللازم الكلمي المخفف: أن يقع بعد حرف المد في كلمة واحدة حرف ساكن سكونًا أصليًا غير مدغم، ويُمد ست حركات، وسُمي مخففًا لخفة النطق بالساكن لعدم إدغامه، ولم يرد في رواية حفص إلا في كلمة {آلْآنَ} في موضعي سورة يونس [51، 91] على وجه الإبدال.", "N6": "الهمس لغةً: الخفاء، واصطلاحًا: جريان النفس عند النطق بالحرف لضعف الاعتماد على مخرجه، وحروفه عشرة يجمعها قولهم: (فَحَثَّهُ شَخْصٌ سَكَتَ)، وهي: الفاء والحاء والثاء والهاء والشين والخاء والصاد والسين والكاف والتاء، وتتأكد مراعاة الهمس فيها إذا سكنت، وأقواها همسًا الكاف والتاء لأنهما من الحروف الشديدة، فيُحذر من قلقلتهما.", "N7": "المثلان: حرفان اتفقا مخرجًا وصفةً، كالميم مع الميم والنون مع النون والتاء مع التاء، وهما ثلاثة أقسام: الصغير: أن يسكن الأول ويتحرك الثاني، مثل {اضْرِبْ بِعَصَاكَ}، وحكمه وجوب الإدغام، إلا إذا كان الأول حرف مد فيجب إظهاره، مثل {فِي يَوْمٍ} و{قَالُوا وَهُمْ}، والكبير: أن يتحرك الحرفان معًا، مثل {قِيلَ لَهُمْ}، وحكمه الإظهار في رواية حفص، والمطلق: أن يتحرك الأول ويسكن الثاني، مثل {مَا نَنْسَخْ}، وحكمه وجوب الإظهار.", "N8": "المتجانسان: حرفان اتفقا مخرجًا واختلفا صفةً، كالدال والتاء والطاء، والذال والثاء والظاء، والباء والميم. والصغير منهما أن يسكن الأول ويتحرك الثاني، ويُدغم في رواية حفص في مواضع محصورة: الدال في التاء مثل {قَدْ تَبَيَّنَ}، والتاء في الدال مثل {أَثْقَلَتْ دَعَوَا}، والتاء في الطاء مثل {وَدَّتْ طَائِفَةٌ}، والذال في الظاء مثل {إِذْ ظَلَمُوا}، والثاء في الذال في {يَلْهَثْ ذَلِكَ}، والباء في الميم في {ارْكَبْ مَعَنَا}، وكلها إدغام كامل إلا الطاء في التاء مثل {بَسَطْتَ}، فإدغامها ناقص تبقى معه صفة الإطباق.", "N9": "المتقاربان: حرفان تقاربا مخرجًا أو صفةً أو فيهما معًا. والصغير منهما أن يسكن الأول ويتحرك الثاني، ويُدغم في رواية حفص: اللام الساكنة في الراء مثل {قُلْ رَبِّ} و{بَلْ رَفَعَهُ} إلا في {بَلْ رَانَ} لسكت حفص على اللام، والقاف في الكاف في {أَلَمْ نَخْلُقْكُمْ}، والأرجح فيه الإدغام الكامل."};
 const fillNotes=h=>h.replace(/\[\[(N\d)\]\]/g,(_,k)=>NOTES[k]);
+/* إخفاء لا حذف: «مراتب التفخيم في الآية» وسطورها، وتعريف مراتب التفخيم (N1)، لا تُعرض في الهامش ولا في النص المنسوخ ولا في PDF، والبيانات كما هي */
+const HIDE_NOTES=new Set(['N1']);
+function hmOf(m){
+  if(!m) return '';
+  const out=[]; let inT=false;
+  for(const x of m.split('\n')){
+    if(x==='مراتب التفخيم في الآية:'){inT=true; continue;}
+    if(inT&&/^\{[^}]*\}: .*المرتبة/.test(x)) continue;
+    inT=false;
+    const n=x.match(/^\[\[(N\d+)\]\]$/); if(n&&HIDE_NOTES.has(n[1])) continue;
+    out.push(x);
+  }
+  const r=out.join('\n').trim(); return r?fillNotes(r):'';
+}
 
 const D=window.MUFASSAL_DATA;
 let cur=1, off=new Set();
@@ -297,7 +311,7 @@ function render(){
   $('#view').innerHTML=`<div class="shead"><div><h2>سورة ${S[0]}</h2><div class="meta">رقم ${s} · ${S[1]} آية · ${Object.values(c).reduce((x,y)=>x+y,0)} حكم</div><label class="ayjump">الآية <select id="ayaSel" aria-label="انتقل إلى الآية">${Array.from({length:S[1]},(_,i)=>`<option value="${i+1}"${i+1===ta?' selected':''}>${i+1}</option>`).join('')}</select></label></div><div class="legend" id="legend">${legend}</div></div>
    <div class="note"><p>هذه الأحكام مستخرجة آليًا من ضبط المصحف على منهج كتاب «أحكام التجويد في كلمات العزيز الحميد» للشيخ أحمد الطويل، وليست من كلامه.</p>
    <p>القراءة المفترضة: الوصل داخل الآية والوقف على رأسها، مع ذكر ما يتغير عند الوقف على علامات الوقف. الكلمات بين الأقواس بالرسم الإملائي.</p></div>
-   ${D.ay[s-1].map((a,i)=>`<article class="ay${i+1===ta?' target':''}" id="s${s}-a${i+1}"><div class="ayt"><a class="num" href="#s${s}-a${i+1}" title="رابط الآية">${i+1}</a><div class="qt">${esc(a[0])}</div></div><div class="col"><div class="colh"><h3>أحكام التجويد الواردة في الآية</h3><div class="btns"><button class="sug shr" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button><button class="sug" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>اقترح تعديل المحتوى</button></div></div>${rulesHtml(a[1])}</div>${a[2]?`<div class="hm"><h3>الهامش</h3>${braces(fillNotes(a[2]))}</div>`:''}</article>`).join('')}`;
+   ${D.ay[s-1].map((a,i)=>`<article class="ay${i+1===ta?' target':''}" id="s${s}-a${i+1}"><div class="ayt"><a class="num" href="#s${s}-a${i+1}" title="رابط الآية">${i+1}</a><div class="qt">${esc(a[0])}</div></div><div class="col"><div class="colh"><h3>أحكام التجويد الواردة في الآية</h3><div class="btns"><button class="sug shr" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button><button class="sug" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>اقترح تعديل المحتوى</button></div></div>${rulesHtml(a[1])}</div>${(h=>h?`<div class="hm"><h3>الهامش</h3>${braces(h)}</div>`:'')(hmOf(a[2]))}</article>`).join('')}`;
   $('#ayaSel').onchange=e=>{location.hash=`s${s}-a${e.target.value}`;};
   $('#legend').onclick=e=>{const b=e.target.closest('.chip'); if(!b) return; const k=b.dataset.k; off.has(k)?off.delete(k):off.add(k); const y=scrollY; render(); scrollTo(0,y);};
   sideList(); $('#suraSel').value=s;
@@ -318,7 +332,7 @@ const plain=h=>{const d=document.createElement('div'); d.innerHTML=h; return d.t
 function ayahText(s,a){
   const A=D.ay[s-1][a-1];
   const rules=A[1].map(([w,P])=>{const b=lineBody(w,P,false); return b?'• '+plain(b[0]):'';}).filter(Boolean).join('\n');
-  return rules+(A[2]?'\n\nالهامش:\n'+fillNotes(A[2]):'');
+  const h=hmOf(A[2]); return rules+(h?'\n\nالهامش:\n'+h:'');
 }
 function sugShow(id){for(const f of ['sugIntro','sugForm','sugDone']) $('#'+f).hidden=f!==id;}
 $('#view').addEventListener('click',e=>{
@@ -384,7 +398,7 @@ function pageAyat(p){const out=[];let [s,a]=PG[p-1];const end=PG[p];while(s<=114
 function ayPrint(s,a){
   const A=D.ay[s-1][a-1];
   const li=A[1].map(([w,P])=>{const b=lineBody(w,P,false);return b?`<li style="--cc:var(--c-${b[1]})"><span class="dot"></span><span>${b[0]}</span></li>`:'';}).join('');
-  return `<article class="ay"><div class="ayt"><span class="num">${arD(a)}</span><div class="qt">${esc(A[0])}</div></div><div class="col"><h3>أحكام التجويد الواردة في الآية</h3><ul class="rl">${li}</ul></div>${A[2]?`<div class="hm"><h3>الهامش</h3>${braces(fillNotes(A[2]))}</div>`:''}</article>`;
+  return `<article class="ay"><div class="ayt"><span class="num">${arD(a)}</span><div class="qt">${esc(A[0])}</div></div><div class="col"><h3>أحكام التجويد الواردة في الآية</h3><ul class="rl">${li}</ul></div>${(h=>h?`<div class="hm"><h3>الهامش</h3>${braces(h)}</div>`:'')(hmOf(A[2]))}</article>`;
 }
 function printPdf(body,ref,link,title,ev){
   $('#printArea').innerHTML=`<div class="ph"><div><h1>المفصل في تجويد كلام الله المنزل</h1><span class="riw">برواية حفص عن عاصم</span></div><small>${BY}</small></div>
