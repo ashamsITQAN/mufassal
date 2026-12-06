@@ -6,7 +6,7 @@
 
 من أراد نشر محتوى المفصل (أحكام التجويد المكتوبة لكل آية، وهوامشها) أو استعماله في موقع أو تطبيق أو كتاب أو أي عمل آخر، كليًا أو جزئيًا، فليتواصل مع المعدّ قبل ذلك؛ لضمان وصول الإصلاحات والتعديلات والتحديثات إليه، فالمحتوى يُراجع ويُصحَّح باستمرار.
 
-التواصل عبر زر «تواصل معي» أسفل الموقع: https://ashamsitqan.github.io/mufassal/
+التواصل عبر زر «تواصل معي» أسفل الموقع: https://almufassal.com/
 
 لا يشمل ذلك:
 - نص القرآن الكريم نفسه.
@@ -22,6 +22,6 @@
 
 Anyone who wishes to publish its content (the Tajweed rulings written for each ayah, and their margins) or use it in a website, app, book or any other work, in whole or in part, should contact the author first, so that corrections, revisions and updates reach them; the content is reviewed and corrected continually.
 
-Contact: the «تواصل معي» (Contact me) button at the bottom of https://ashamsitqan.github.io/mufassal/
+Contact: the «تواصل معي» (Contact me) button at the bottom of https://almufassal.com/
 
 Not covered: the text of the Holy Qur'an itself, and the fonts in `fonts/`, which belong to their owners under their own licenses (KFGQPC UthmanicHafs; Noto Naskh Arabic and Reem Kufi under the SIL Open Font License).
