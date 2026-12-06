@@ -2,7 +2,7 @@
 
 **حقوق النشر محفوظة لكل مسلم.**
 
-«المفصل في تجويد كلام الله المنزل»، إعداد أحمد محمود شمس، معلّم قرآن ومجاز في رواية حفص عن عاصم.
+«المفصل في تجويد كلام الله المنزل»، إعداد أحمد محمود شمس، معلّم قرآن برواية حفص عن عاصم.
 
 من أراد نشر محتوى المفصل (أحكام التجويد المكتوبة لكل آية، وهوامشها) أو استعماله في موقع أو تطبيق أو كتاب أو أي عمل آخر، كليًا أو جزئيًا، فليتواصل مع المعدّ قبل ذلك؛ لضمان وصول الإصلاحات والتعديلات والتحديثات إليه، فالمحتوى يُراجع ويُصحَّح باستمرار.
 
@@ -18,7 +18,7 @@
 
 **Publishing rights are reserved for every Muslim.**
 
-"Al-Mufassal fi Tajweed Kalam Allah al-Munazzal", prepared by Ahmad Mahmoud Shams, Qur'an teacher with ijazah in the riwayah of Hafs from Asim.
+"Al-Mufassal fi Tajweed Kalam Allah al-Munazzal", prepared by Ahmad Mahmoud Shams, Qur'an teacher in the riwayah of Hafs from Asim.
 
 Anyone who wishes to publish its content (the Tajweed rulings written for each ayah, and their margins) or use it in a website, app, book or any other work, in whole or in part, should contact the author first, so that corrections, revisions and updates reach them; the content is reviewed and corrected continually.
 
