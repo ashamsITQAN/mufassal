@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>واجهة المطورين — المفصل في تجويد كلام الله المنزل</title>
+<meta name="description" content="واجهة بسيطة مفتوحة (ملفات JSON) لاستعمال أحكام «المفصل في تجويد كلام الله المنزل» في التطبيقات القرآنية، مع آلية لمعرفة التحديثات.">
+<meta name="author" content="أحمد محمود شمس">
+<meta name="copyright" content="حقوق النشر محفوظة لكل مسلم، بشرط التواصل مع المعدّ أحمد محمود شمس قبل النشر.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="المفصل في تجويد كلام الله المنزل">
+<meta property="og:title" content="واجهة المطورين — المفصل في تجويد كلام الله المنزل">
+<meta property="og:description" content="أحكام التجويد لكل آية بصيغة JSON للتطبيقات القرآنية، مع آلية التحديث.">
+<meta property="og:url" content="https://almufassal.com/api.html">
+<meta property="og:image" content="https://almufassal.com/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5d57'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='serif'%3E%D9%85%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Kufi";font-weight:700;src:url(fonts/reem-kufi-700.woff2) format("woff2")}
+@font-face{font-family:"Kufi";font-weight:500;src:url(fonts/reem-kufi-500.woff2) format("woff2")}
+@font-face{font-family:"Naskh";font-weight:400;src:url(fonts/noto-naskh-400.woff2) format("woff2")}
+@font-face{font-family:"Naskh";font-weight:700;src:url(fonts/noto-naskh-700.woff2) format("woff2")}
+:root{--bg:#f3f5f2;--surface:#fff;--ink:#1b2622;--muted:#5d6b65;--line:#d9e0dc;--soft:#e8eeea;--accent:#0f5d57;--accent-ink:#fff;--code:#f6f8f7;
+  --f-display:"Kufi","Naskh",sans-serif;--f-body:"Naskh","Noto Naskh Arabic","Segoe UI",Tahoma,serif;--f-mono:ui-monospace,Consolas,"Cascadia Mono",monospace}
+@media (prefers-color-scheme: dark){:root{--bg:#121816;--surface:#1a2220;--ink:#e4ebe7;--muted:#9aaaa3;--line:#2c3834;--soft:#222c29;--accent:#4fb3a6;--accent-ink:#0d1513;--code:#141b19;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px}
+.top-in{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.top b{font-family:var(--f-display);font-weight:700;color:var(--accent);font-size:19px}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 12px;text-decoration:none;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 50px}
+h1{font-family:var(--f-display);font-weight:700;font-size:36px;line-height:1.35;margin:4px 0 6px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 18px}
+h2{font-family:var(--f-display);font-weight:500;font-size:23px;color:var(--accent);margin:30px 0 8px;line-height:1.4}
+h3{font-size:17px;margin:16px 0 4px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-inline-start:22px}
+li{margin-bottom:5px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.key{border-inline-start:4px solid var(--accent)}
+code,pre{font-family:var(--f-mono);font-size:13.5px}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:0 5px;direction:ltr;unicode-bidi:isolate}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;direction:ltr;text-align:left;line-height:1.6;margin:8px 0 14px}
+pre code{background:none;border:0;padding:0}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px;margin:8px 0 14px}
+th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+td code{white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.en{direction:ltr;text-align:left;font-family:"Segoe UI",system-ui,sans-serif;font-size:15.5px;line-height:1.7}
+.en h2{font-family:inherit;font-weight:700}
+.foot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;text-align:center;padding:14px 16px;line-height:1.9}
+.foot b{color:var(--ink)}
+@media (max-width:600px){h1{font-size:28px}.wide{display:block;overflow-x:auto}}
+</style>
+<!-- Google Analytics: عدد الزيارات والبلاد -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RVP24E0RXB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RVP24E0RXB');</script>
+</head>
+<body>
+<header class="top"><div class="top-in"><b>المفصل في تجويد كلام الله المنزل</b><a class="back" href="./">→ العودة إلى المفصل</a></div></header>
+<main>
+  <h1>واجهة المطورين</h1>
+  <p class="sub">أحكام التجويد لكل آية من آيات المصحف بصيغة JSON، لاستعمالها في التطبيقات والمواقع القرآنية · <a href="#en">English</a></p>
+
+  <div class="box key">
+    <p><b>قبل الاستعمال:</b> حقوق النشر محفوظة لكل مسلم. ومن أراد استعمال هذا المحتوى في تطبيق أو موقع فليتواصل معي قبل ذلك عبر <a href="./?contact">نموذج التواصل</a>، واذكر اسم تطبيقك ورابطه، لأخبرك بالتحديثات المهمة.</p>
+    <p style="margin:0"><b>والأهم:</b> المحتوى يُراجع ويُصحح باستمرار، وقد يكون التعديل في آية واحدة أو في المشروع كله. فاحرص على أن يتبع تطبيقك <a href="#update">طريقة التحديث</a> أدناه، حتى تصل الإصلاحات إلى مستخدميك.</p>
+  </div>
+
+  <h2>العنوان والملفات</h2>
+  <p>الواجهة ملفات ثابتة تُقرأ بطلب <code>GET</code> عادي، بلا مفتاح ولا تسجيل، ويمكن قراءتها من أي موقع أو تطبيق. العنوان الأساسي:</p>
+  <pre><code>https://almufassal.com/api/v1/</code></pre>
+  <div class="wide"><table>
+    <tr><th>الملف</th><th>ما فيه</th></tr>
+    <tr><td><code>version.json</code></td><td>رقم الإصدار وتاريخه، وبصمة لكل سورة وبصمة للمشروع كله. ملف صغير، اسأله عند كل فتح للتطبيق.</td></tr>
+    <tr><td><code>meta.json</code></td><td>أسماء السور وعدد آياتها، وأسماء تصنيفات الأحكام، وأول آية في كل صفحة من صفحات مصحف المدينة (٦٠٤).</td></tr>
+    <tr><td><code>surah/2.json</code></td><td>سورة كاملة (هنا: البقرة).</td></tr>
+    <tr><td><code>ayah/2/3.json</code></td><td>آية واحدة (هنا: البقرة ٣).</td></tr>
+    <tr><td><code>all.json</code></td><td>المفصل كله في ملف واحد، نحو ٣ ميغابايت عند التنزيل (مضغوطًا).</td></tr>
+  </table></div>
+
+  <h2 id="update">طريقة التحديث (مهمة)</h2>
+  <ol>
+    <li>احفظ في تطبيقك <code>fingerprint</code> كل سورة نزّلتها.</li>
+    <li>عند فتح التطبيق (أو مرة في اليوم) نزّل <code>version.json</code> فقط، وقارن بصمة كل سورة فيه بالبصمة المحفوظة عندك.</li>
+    <li>ما اختلفت بصمته من السور نزّله من جديد من <code>surah/N.json</code>. وإن اختلفت سور كثيرة (تحديث واسع) فنزّل <code>all.json</code> مرة واحدة.</li>
+  </ol>
+  <p>البصمة تتغير مع أي تغيير في محتوى السورة، ولو حرفًا واحدًا، وتبقى كما هي ما دام المحتوى لم يتغير. أما <code>version</code> فرقم الإصدار المعروض في الموقع، ويزيد مع كل يوم فيه تعديل.</p>
+  <pre><code>const API = 'https://almufassal.com/api/v1/';
+const v = await (await fetch(API + 'version.json', {cache: 'no-cache'})).json();
+const changed = Object.keys(v.surahs).filter(s => saved[s] !== v.surahs[s]);
+if (changed.length > 20) {
+  const all = await (await fetch(API + 'all.json')).json();
+  for (const s of all.surahs) store(s.surah, s.ayat, s.fingerprint);
+} else {
+  for (const s of changed) {
+    const d = await (await fetch(API + `surah/${s}.json`)).json();
+    store(d.surah, d.ayat, d.fingerprint);
+  }
+}</code></pre>
+
+  <h2>شكل الآية</h2>
+  <p>كل آية (في <code>ayah/</code> وفي <code>ayat</code> داخل السورة) بهذا الشكل، مختصرًا:</p>
+  <pre><code>{
+  "surah": 1, "ayah": 7, "surah_name": "الفاتحة", "page": 1,
+  "text": "صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ …",
+  "heading_footnotes": [1],
+  "rules": [
+    {
+      "word": "{وَلَا الضَّالِّينَ}",
+      "category": "nutq", "category_name": "النطق والصفات",
+      "text": "في كلمة {وَلَا}: تُرقق اللام … يُمد حركتين أو أربعًا أو ستًا.",
+      "footnotes": [2, 3],
+      "parts": [
+        {"lead": "في كلمة {وَلَا}: ", "category": "nutq", "text": "تُرقق اللام لأنها من حروف الاستفال، …"},
+        {"category": "madd", "text": "يُحذف حرف المد فيها وصلًا …"}
+      ]
+    }
+  ],
+  "margin": [
+    {"n": 1, "text": "تنبيه: ينبغي إخضاع النغمة للحكم التجويدي دون العكس."},
+    {"n": 2, "text": "حروف الاستفال ما عدا حروف الاستعلاء السبعة، …"}
+  ],
+  "link": "https://almufassal.com/#s1-a7"
+}</code></pre>
+  <div class="wide"><table>
+    <tr><th>الحقل</th><th>معناه</th></tr>
+    <tr><td><code>text</code></td><td>نص الآية بالرسم العثماني كما يعرضه الموقع.</td></tr>
+    <tr><td><code>page</code></td><td>رقم صفحتها في مصحف المدينة.</td></tr>
+    <tr><td><code>rules</code></td><td>سطور الأحكام بترتيبها في الموقع، سطر لكل كلمة أو تركيب.</td></tr>
+    <tr><td><code>rules[].word</code></td><td>الكلمة أو التركيب بالرسم الإملائي بين قوسين <code>{}</code>. قد يكون فارغًا في سطور قليلة عامة، مثل «موضع سجدة تلاوة».</td></tr>
+    <tr><td><code>rules[].text</code></td><td>الأحكام مركبة في جملة واحدة كما تظهر في الموقع. الكلمات بين <code>{}</code> تُعرض بلون مميز.</td></tr>
+    <tr><td><code>rules[].category</code></td><td>تصنيف أول حكم في السطر (أسماء التصنيفات في <code>meta.json</code>).</td></tr>
+    <tr><td><code>rules[].parts</code></td><td>الأحكام نفسها منفصلة، حكمًا حكمًا، ولكل حكم تصنيفه، و<code>lead</code> عند بداية كلمة جديدة داخل التركيب. مفيدة لمن يعرض كل حكم وحده.</td></tr>
+    <tr><td><code>rules[].footnotes</code></td><td>أرقام بنود الهامش المتعلقة بهذا السطر.</td></tr>
+    <tr><td><code>heading_footnotes</code></td><td>أرقام بنود الهامش العامة للآية كلها (توضع عند عنوان الأحكام).</td></tr>
+    <tr><td><code>margin</code></td><td>بنود الهامش مرقمة: التعريفات والتنبيهات والتحذيرات.</td></tr>
+    <tr><td><code>link</code></td><td>رابط الآية في الموقع.</td></tr>
+  </table></div>
+  <p>وفي رأس كل ملف: <code>version</code> و<code>version_date</code> و<code>fingerprint</code> وشرط الاستعمال <code>terms</code>.</p>
+
+  <h2>ملاحظات</h2>
+  <ul>
+    <li>المحتوى في الواجهة هو المعروض في الموقع تمامًا، ويُبنى من بيانات الموقع نفسها عند كل تحديث.</li>
+    <li>المسار <code>v1</code> ثابت: قد تُضاف حقول جديدة، ولا تُحذف حقول ولا يتغير معناها. وإن احتاج الشكل تغييرًا كبيرًا فسيكون في <code>v2</code> مع بقاء <code>v1</code>.</li>
+    <li>القراءة المفترضة في الأحكام: الوصل داخل الآية والوقف على رأسها، مع ذكر ما يتغير عند الوقف على علامات الوقف.</li>
+    <li>إن وجدت خطأ في محتوى آية فأرسله من زر «اقترح تعديل المحتوى» تحت الآية في الموقع.</li>
+  </ul>
+
+  <section class="en" id="en" lang="en" dir="ltr">
+    <h2>English summary</h2>
+    <p>Tajweed rulings (Hafs from Asim) for every ayah of the Qur'an as static JSON files: no key, plain <code>GET</code>, CORS open. Base URL <code>https://almufassal.com/api/v1/</code>. Files: <code>version.json</code>, <code>meta.json</code>, <code>surah/{n}.json</code>, <code>ayah/{s}/{a}.json</code>, <code>all.json</code> (about 3 MB compressed).</p>
+    <p><b>Terms:</b> publishing rights are reserved for every Muslim; before using this content in an app or website, please <a href="./?contact">contact the author</a> with your app's name and link, so corrections and updates reach you.</p>
+    <p><b>Staying up to date (important):</b> the content is reviewed and corrected continually, and a change may touch one ayah or the whole project. Store each surah's <code>fingerprint</code>; on app start (or daily) fetch the small <code>version.json</code>, compare the per-surah fingerprints, and re-download the surahs that changed, or <code>all.json</code> when many did. A fingerprint changes whenever anything in that surah changes.</p>
+    <p>The <code>v1</code> shape is stable: fields may be added, never removed or redefined.</p>
+  </section>
+</main>
+<footer class="foot">
+  إعداد: أحمد محمود شمس، معلّم قرآن برواية حفص عن عاصم<br>
+  <b>حقوق النشر محفوظة لكل مسلم.</b><br>
+  ومن أراد نشر محتوى «المفصل في تجويد كلام الله المنزل» أو استعماله في موقع أو تطبيق أو عمل آخر، فليتواصل معي قبل ذلك؛ لضمان وصول الإصلاحات والتعديلات والتحديثات إليه. <a href="./?contact">تواصل معي</a>
+</footer>
+</body>
+</html>
