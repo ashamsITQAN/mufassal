@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المفصل في تجويد كلام الله المنزل — نسخة المراجعة</title>
+<style>
+@font-face{font-family:"Hafs";src:url(fonts/UthmanicHafs.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Kufi";font-weight:700;src:url(fonts/reem-kufi-700.woff2) format("woff2")}
+@font-face{font-family:"Kufi";font-weight:500;src:url(fonts/reem-kufi-500.woff2) format("woff2")}
+@font-face{font-family:"Naskh";font-weight:400;src:url(fonts/noto-naskh-400.woff2) format("woff2")}
+@font-face{font-family:"Naskh";font-weight:700;src:url(fonts/noto-naskh-700.woff2) format("woff2")}
+/* التخطيط: فهرس السور يمينًا، والآيات في عمود رئيسي؛ كل آية: نص المصحف ثم الأحكام المولدة */
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --ink:#1b2622; --muted:#5d6b65; --line:#d9e0dc; --soft:#e8eeea;
+  --accent:#0f5d57; --accent-ink:#ffffff; --hl:#0f5d57;
+  --c-nun:#2f8a3e; --c-mim:#b5731b; --c-madd:#c03a2b; --c-qal:#2a62b8; --c-ra:#6b4fb3;
+  --c-lam:#8a7f2a; --c-gh:#d1621a; --c-idg:#1b8a8a; --c-wasl:#7a7a7a; --c-spec:#b0306f; --c-nutq:#4a5a8c; --c-mrtb:#8c4a2f;
+  --f-quran:"Hafs","KFGQPC HAFS Uthmanic Script","Amiri Quran","Traditional Arabic",serif;
+  --f-display:"Kufi","Reem Kufi","Naskh",sans-serif;
+  --f-body:"Naskh","Noto Naskh Arabic","Traditional Arabic","Segoe UI",Tahoma,serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#121816; --surface:#1a2220; --ink:#e4ebe7; --muted:#9aaaa3; --line:#2c3834; --soft:#222c29;
+  --accent:#4fb3a6; --accent-ink:#0d1513; --hl:#7fd0c4;
+  --c-nun:#5cc06b; --c-mim:#e0a24b; --c-madd:#f06e5e; --c-qal:#6e9cf0; --c-ra:#a991f0;
+  --c-lam:#cfc163; --c-gh:#f28c4a; --c-idg:#4fc6c6; --c-wasl:#a8a8a8; --c-spec:#ea6fa8; --c-nutq:#9fb0e6; --c-mrtb:#e0a38a; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.8}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px}
+.top-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.brand{display:flex;flex-direction:column;margin-inline-end:auto;min-width:0}
+.brand h1{font-family:var(--f-display);font-weight:700;font-size:21px;margin:0;color:var(--accent);line-height:1.4}
+.brand small{color:var(--muted);font-size:12px}
+.search{display:flex;gap:6px;flex:1 1 260px;max-width:440px}
+.search input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+#suraSel{display:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
+.tbtn{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px}
+.tbtn:hover{border-color:var(--accent)}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr)}
+.side{border-left:1px solid var(--line);background:var(--surface);position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;padding:8px 0}
+.side input{margin:4px 12px 8px;width:calc(100% - 24px);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px}
+.sl{display:flex;gap:10px;align-items:baseline;width:100%;text-align:right;background:none;border:0;padding:5px 14px;cursor:pointer;font-size:14px}
+.sl:hover{background:var(--soft)}
+.sl[aria-current="true"]{background:var(--soft);color:var(--accent);font-weight:700;box-shadow:inset -3px 0 0 var(--accent)}
+.sl .n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;min-width:24px}
+.sl .c{margin-inline-start:auto;color:var(--muted);font-size:12px}
+main{min-width:0;padding:18px 16px 60px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.shead{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:end;justify-content:space-between}
+.shead h2{font-family:var(--f-display);font-weight:500;font-size:30px;margin:0;line-height:1.3}
+.shead .meta{color:var(--muted);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 10px 2px 8px;cursor:pointer;font-size:13px}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--cc)}
+.chip .k{color:var(--muted);font-size:12px}
+.chip[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.note{font-size:13.5px;color:var(--ink);background:var(--soft);border-radius:8px;padding:10px 14px}
+.note p{margin:0}
+.note p+p{margin-top:4px;color:var(--muted)}
+.ay{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ay.target{box-shadow:0 0 0 2px var(--accent)}
+.ayt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.num{flex:none;font-size:12px;color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;width:32px;height:32px;display:grid;place-items:center;margin-top:8px;text-decoration:none}
+.qt{font-family:var(--f-quran);font-size:27px;line-height:2.1;min-width:0}
+.col{padding:10px 16px 14px;min-width:0}
+.col h3{font-size:11.5px;color:var(--muted);margin:0 0 6px;font-weight:700}
+.colh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
+.colh h3{margin:0}
+.sug{flex:none;display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 10px;cursor:pointer;font-size:12.5px;color:var(--accent)}
+.sug:hover{border-color:var(--accent)}
+.sug svg{width:14px;height:14px}
+dialog.dlg{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+dialog.dlg::backdrop{background:rgba(0,0,0,.45)}
+.dlg form{display:flex;flex-direction:column;gap:12px;padding:18px 20px}
+.dlg [hidden]{display:none}
+.dlg h2{font-family:var(--f-display);font-weight:700;font-size:19px;margin:0;color:var(--accent)}
+.dlg p{margin:0}
+.dlg .ref{font-size:13px;color:var(--muted)}
+.dlg .ref .qa{font-family:var(--f-quran);font-size:19px;color:var(--ink);display:block;line-height:2;max-height:6.5em;overflow:auto}
+.dlg label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.dlg label small{font-weight:400;color:var(--muted);font-size:12.5px}
+.dlg input,.dlg textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-weight:400}
+.dlg textarea{min-height:140px;resize:vertical}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap}
+.dlg .pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.dlg .msg{border-radius:8px;padding:8px 12px;font-size:14px;background:var(--soft)}
+.dlg .msg.err{border-inline-start:4px solid #c03a2b}
+.dlg .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hm{border-top:1px dashed var(--line);padding:8px 16px 12px;font-size:13.5px;color:var(--muted);white-space:pre-wrap;line-height:1.85}
+.hm h3{font-size:11.5px;color:var(--muted);margin:0 0 4px;font-weight:700}
+.hm b{color:var(--hl);font-weight:600}
+.ayjump{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.ayjump select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:3px 6px;color:var(--ink);font:inherit}
+
+.rl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.rl li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:8px;align-items:baseline}
+.rl li .dot{width:8px;height:8px;border-radius:50%;background:var(--cc)}
+.w,.rl b{font-weight:700;color:var(--hl)}
+.empty{color:var(--muted);font-size:13px}
+.res{display:flex;flex-direction:column;gap:8px}
+.ri{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;color:inherit;display:block}
+.ri:hover{border-color:var(--accent)}
+.ri .ref{font-size:12px;color:var(--accent);font-weight:700}
+@media (max-width:820px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  .top{position:static}
+  #suraSel{display:block;flex:1 1 160px}
+  .qt{font-size:24px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div class="brand"><h1>المفصل في تجويد كلام الله المنزل</h1><small>نسخة للمراجعة · رواية حفص عن عاصم من طريق الشاطبية · إصدار ١٠ نوفمبر ٢٠٢٦</small></div>
+    <select id="suraSel" aria-label="اختر السورة"></select>
+    <form class="search" id="sf" role="search">
+      <input id="q" type="search" placeholder="ابحث عن كلمة أو حكم في القرآن كله… مثل: إقلاب، الصراط" aria-label="بحث">
+      <button class="tbtn" type="submit">بحث</button>
+    </form>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="السور">
+    <input id="sf2" type="search" placeholder="تصفية السور" aria-label="تصفية السور">
+    <div id="slist"></div>
+  </nav>
+  <main><div class="wrap" id="view"></div></main>
+</div>
+<dialog class="dlg" id="sugDlg" aria-labelledby="sugTitle">
+  <form id="sugIntro" method="dialog">
+    <h2 id="sugTitle">اقتراح تعديل المحتوى</h2>
+    <p class="ref" id="sugRef1"></p>
+    <p>إن كنت شيخًا معلّمًا متقنًا لأحكام التجويد، وترى في محتوى هذه الآية نقصًا أو خطأً، ويمكنك أن تقترح ما يطوّره، فتابع.</p>
+    <div class="acts"><button class="tbtn pri" type="button" id="sugGo">متابعة</button><button class="tbtn" value="cancel">إلغاء</button></div>
+  </form>
+  <form id="sugForm" hidden novalidate>
+    <h2>اقتراح تعديل المحتوى</h2>
+    <p class="ref" id="sugRef2"></p>
+    <label>الاسم الحقيقي <input name="name" required autocomplete="name" maxlength="120"></label>
+    <label>درجتك العلمية في الإقراء
+      <small>مثل: مجاز برواية حفص عن عاصم، أو مجاز في عدة قراءات، أو مسند بالقراءات العشر</small>
+      <input name="degree" required list="degList" maxlength="200">
+    </label>
+    <datalist id="degList">
+      <option value="مجاز برواية حفص عن عاصم"></option>
+      <option value="مجاز بالقراءات السبع"></option>
+      <option value="مجاز بالقراءات العشر الصغرى"></option>
+      <option value="مجاز بالقراءات العشر الكبرى"></option>
+      <option value="مسند بالقراءات العشر"></option>
+    </datalist>
+    <label>تعليقك واقتراحك <textarea name="comment" required maxlength="5000"></textarea></label>
+    <label>وسيلة للتواصل معك <small>اختياري: بريد أو هاتف، إن أحببت أن نرجع إليك</small><input name="contact" maxlength="200"></label>
+    <div class="hp" aria-hidden="true"><label>اترك هذا فارغًا <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="msg err" id="sugErr" role="alert" hidden></p>
+    <div class="acts"><button class="tbtn pri" type="submit" id="sugSend">إرسال الاقتراح</button><button class="tbtn" type="button" id="sugCancel">إلغاء</button></div>
+  </form>
+  <form id="sugDone" method="dialog" hidden>
+    <h2>جزاك الله خيرًا</h2>
+    <p class="msg" role="status">✓ وصل اقتراحك على الآية <span id="sugRef3"></span>، وسيُنظر فيه.</p>
+    <div class="acts"><button class="tbtn pri" value="ok">إغلاق</button></div>
+  </form>
+</dialog>
+<script src="data/data.js"></script>
+<script>
+const CATS={nun:'النون الساكنة والتنوين',mim:'الميم الساكنة',madd:'المدود',gh:'الغنة',qal:'القلقلة',nutq:'النطق والصفات',mrtb:'مراتب التفخيم',ra:'الراء',lam:'اللامات',idg:'إدغام الحروف',wasl:'همزة الوصل',spec:'مواضع خاصة'};
+const ORDER=Object.keys(CATS);
+const NOTES={"N1": "ودرجات التفخيم خمس مراتب: المرتبة الأولى المفتوح الذي بعده ألف مثل {قَالَ}، والثانية المفتوح الذي ليس بعده ألف مثل {خَلَقَ}، والثالثة المضموم مثل {قُلْ}، والرابعة الساكن، ويُلحق بحركة ما قبله: فبعد الفتح كالمفتوح مثل {يَقْطَعُونَ}، وبعد الضم كالمضموم مثل {يُخْرِجُ}، وبعد الكسر كالمكسور مثل {إِخْرَاجٍ}، والخامسة المكسور مثل {قِيلَ}، وهي أدنى مراتب التفخيم.", "N2": "حروف الاستعلاء سبعة يجمعها قولهم: (خُصَّ ضَغْطٍ قِظْ)، وهي: الخاء والصاد والضاد والغين والطاء والقاف والظاء. والاستعلاء لغةً: الارتفاع، واصطلاحًا: ارتفاع أقصى اللسان إلى الحنك الأعلى عند النطق بالحرف، فيخرج الحرف مفخمًا ممتلئًا صوته في الفم، وحروفه مفخمة دائمًا على اختلاف مراتبها.", "N3": "حروف الاستفال ما عدا حروف الاستعلاء السبعة، وهي اثنان وعشرون حرفًا. والاستفال لغةً: الانخفاض، واصطلاحًا: انخفاض أقصى اللسان عن الحنك الأعلى عند النطق بالحرف، فيخرج الحرف مرققًا، وحروفه مرققة دائمًا إلا الراء ولام اسم الجلالة في أحوال تفخيمهما، والألف تتبع ما قبلها تفخيمًا وترقيقًا.", "N4": "المد اللازم الكلمي المثقل: أن يقع بعد حرف المد في كلمة واحدة حرف مشدد، مثل {الْحَاقَّةُ} و{دَابَّةٍ}، وسُمي لازمًا للزوم سببه وصلًا ووقفًا ولزوم مده ست حركات عند جميع القراء، وكلميًا لاجتماع حرف المد والحرف المشدد في كلمة واحدة، ومثقلًا لأن الساكن فيه مدغم فيما بعده فيُنطق الحرف مشددًا.", "N5": "المد اللازم الكلمي المخفف: أن يقع بعد حرف المد في كلمة واحدة حرف ساكن سكونًا أصليًا غير مدغم، ويُمد ست حركات، وسُمي مخففًا لخفة النطق بالساكن لعدم إدغامه، ولم يرد في رواية حفص إلا في كلمة {آلْآنَ} في موضعي سورة يونس [51، 91] على وجه الإبدال.", "N6": "الهمس لغةً: الخفاء، واصطلاحًا: جريان النفس عند النطق بالحرف لضعف الاعتماد على مخرجه، وحروفه عشرة يجمعها قولهم: (فَحَثَّهُ شَخْصٌ سَكَتَ)، وهي: الفاء والحاء والثاء والهاء والشين والخاء والصاد والسين والكاف والتاء، وتتأكد مراعاة الهمس فيها إذا سكنت، وأقواها همسًا الكاف والتاء لأنهما من الحروف الشديدة، فيُحذر من قلقلتهما.", "N7": "المثلان: حرفان اتفقا مخرجًا وصفةً، كالميم مع الميم والنون مع النون والتاء مع التاء، وهما ثلاثة أقسام: الصغير: أن يسكن الأول ويتحرك الثاني، مثل {اضْرِبْ بِعَصَاكَ}، وحكمه وجوب الإدغام، إلا إذا كان الأول حرف مد فيجب إظهاره، مثل {فِي يَوْمٍ} و{قَالُوا وَهُمْ}، والكبير: أن يتحرك الحرفان معًا، مثل {قِيلَ لَهُمْ}، وحكمه الإظهار في رواية حفص، والمطلق: أن يتحرك الأول ويسكن الثاني، مثل {مَا نَنْسَخْ}، وحكمه وجوب الإظهار.", "N8": "المتجانسان: حرفان اتفقا مخرجًا واختلفا صفةً، كالدال والتاء والطاء، والذال والثاء والظاء، والباء والميم. والصغير منهما أن يسكن الأول ويتحرك الثاني، ويُدغم في رواية حفص في مواضع محصورة: الدال في التاء مثل {قَدْ تَبَيَّنَ}، والتاء في الدال مثل {أَثْقَلَتْ دَعَوَا}، والتاء في الطاء مثل {وَدَّتْ طَائِفَةٌ}، والذال في الظاء مثل {إِذْ ظَلَمُوا}، والثاء في الذال في {يَلْهَثْ ذَلِكَ}، والباء في الميم في {ارْكَبْ مَعَنَا}، وكلها إدغام كامل إلا الطاء في التاء مثل {بَسَطْتَ}، فإدغامها ناقص تبقى معه صفة الإطباق.", "N9": "المتقاربان: حرفان تقاربا مخرجًا أو صفةً أو فيهما معًا. والصغير منهما أن يسكن الأول ويتحرك الثاني، ويُدغم في رواية حفص: اللام الساكنة في الراء مثل {قُلْ رَبِّ} و{بَلْ رَفَعَهُ} إلا في {بَلْ رَانَ} لسكت حفص على اللام، والقاف في الكاف في {أَلَمْ نَخْلُقْكُمْ}، والأرجح فيه الإدغام الكامل."};
+const fillNotes=h=>h.replace(/\[\[(N\d)\]\]/g,(_,k)=>NOTES[k]);
+
+const D=window.MUFASSAL_DATA;
+let cur=1, off=new Set();
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=s=>s.replace(/[ً-ٰٟۖ-ۭـ]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const braces=s=>esc(s).replace(/\{([^}]*)\}/g,'<b>{$1}</b>');
+
+function sideList(){
+  const f=strip($('#sf2').value.trim());
+  $('#slist').innerHTML=D.suras.map((s,i)=>(!f||strip(s[0]).includes(f)||String(i+1)===f)?
+    `<button class="sl" data-s="${i+1}" aria-current="${i+1===cur}"><span class="n">${i+1}</span><span>${s[0]}</span><span class="c">${s[1]}</span></button>`:'').join('');
+}
+$('#slist').addEventListener('click',e=>{const b=e.target.closest('.sl'); if(b) location.hash='s'+b.dataset.s;});
+$('#sf2').addEventListener('input',sideList);
+$('#suraSel').addEventListener('change',e=>location.hash='s'+e.target.value);
+$('#sf').addEventListener('submit',e=>{e.preventDefault(); const v=$('#q').value.trim(); v?renderSearch(v):render();});
+
+function counts(s){const c={}; for(const a of D.ay[s-1]) for(const [,P] of a[1]) for(const [,idx] of P) for(const r of idx){const k=D.cats[r]; c[k]=(c[k]||0)+1;} return c;}
+function segs(P,filt){const out=[];let k0=null;for(const [pre,idx] of P){const ts=idx.filter(r=>!filt||!off.has(D.cats[r]));if(!ts.length)continue;if(!k0)k0=D.cats[ts[0]];out.push(braces(pre)+ts.map((r,i)=>{const t=D.rules[r];return (i?(/^(?:\u0627\u0644\u0631\u0627\u0621 \u0645|\u064a\u064e\u062d\u0652\u0630\u0631|[\u064a\u062a]\u064f|\u064a\u062c\u0648\u0632|\u062a\u0633\u0642\u0637|\u062a\u062b\u0628\u062a|\u064a\u062c\u0628|\u0639\u0646\u062f \u0627\u0644\u0648\u0642\u0641|\u0625\u0630\u0627 \u0648\u0642\u0641|\u0627\u0644\u0648\u0642\u0641 \u0639\u0644\u064a\u0647\u0627|\u064a\u0646\u0628\u063a\u064a|\u064a\u062d\u0630\u0631 \u0627\u0644\u0642\u0627\u0631\u0626|\u064a\u0644\u0627\u062d\u0638|\u064a\u062a\u0646\u0628\u0647)/.test(t)?' \u0648':'\u060C \u062B\u0645 '):'')+braces(t);}).join(''));}return [out,k0];}
+function lineBody(w,P,filt){const [s,k]=segs(P,filt);if(!s.length)return null;return [`${w?`<span class="w">${esc(w)}</span>: `:''}${s.map((x,i)=>(i?(/^\u062B\u0645/.test(x)?'\u060C ':' '):'')+x).join('')}.`,k];}
+function rulesHtml(items){
+  const li=items.map(([w,P])=>{const b=lineBody(w,P,true);return b?`<li style="--cc:var(--c-${b[1]})"><span class="dot" title="${CATS[b[1]]}"></span><span>${b[0]}</span></li>`:'';}).join('');
+  return li?`<ul class="rl">${li}</ul>`:'<p class="empty">لا أحكام ظاهرة ضمن التصنيفات المختارة.</p>';
+}
+function render(){
+  const s=cur,S=D.suras[s-1],c=counts(s);
+  const legend=ORDER.filter(k=>c[k]).map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${!off.has(k)}" style="--cc:var(--c-${k})"><span class="dot"></span>${CATS[k]} <span class="k">${c[k]}</span></button>`).join('');
+  const m=location.hash.match(/^#s(\d+)-a(\d+)$/); const ta=m&&+m[1]===s?+m[2]:0;
+  $('#view').innerHTML=`<div class="shead"><div><h2>سورة ${S[0]}</h2><div class="meta">رقم ${s} · ${S[1]} آية · ${Object.values(c).reduce((x,y)=>x+y,0)} حكم</div><label class="ayjump">الآية <select id="ayaSel" aria-label="انتقل إلى الآية">${Array.from({length:S[1]},(_,i)=>`<option value="${i+1}"${i+1===ta?' selected':''}>${i+1}</option>`).join('')}</select></label></div><div class="legend" id="legend">${legend}</div></div>
+   <div class="note"><p>هذه الأحكام مستخرجة آليًا من ضبط المصحف على منهج كتاب «أحكام التجويد في كلمات العزيز الحميد» للشيخ أحمد الطويل، وليست من كلامه، وهي معروضة للمراجعة قبل النشر.</p>
+   <p>القراءة المفترضة: الوصل داخل الآية والوقف على رأسها، مع ذكر ما يتغير عند الوقف على علامات الوقف. الكلمات بين الأقواس بالرسم الإملائي.</p></div>
+   ${D.ay[s-1].map((a,i)=>`<article class="ay${i+1===ta?' target':''}" id="s${s}-a${i+1}"><div class="ayt"><a class="num" href="#s${s}-a${i+1}" title="رابط الآية">${i+1}</a><div class="qt">${esc(a[0])}</div></div><div class="col"><div class="colh"><h3>أحكام التجويد الواردة في الآية</h3><button class="sug" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>اقترح تعديل المحتوى</button></div>${rulesHtml(a[1])}</div>${a[2]?`<div class="hm"><h3>الهامش</h3>${braces(fillNotes(a[2]))}</div>`:''}</article>`).join('')}`;
+  $('#ayaSel').onchange=e=>{location.hash=`s${s}-a${e.target.value}`;};
+  $('#legend').onclick=e=>{const b=e.target.closest('.chip'); if(!b) return; const k=b.dataset.k; off.has(k)?off.delete(k):off.add(k); const y=scrollY; render(); scrollTo(0,y);};
+  sideList(); $('#suraSel').value=s;
+  if(ta){const go=()=>{const el=document.getElementById(`s${s}-a${ta}`); if(el){el.scrollIntoView({block:'start'}); scrollBy(0,-80);}}; go(); (document.fonts?document.fonts.ready:Promise.resolve()).then(go);} else scrollTo(0,0);
+}
+function renderSearch(q){
+  const nq=strip(q); const out=[]; let n=0;
+  D.ay.forEach((sur,si)=>sur.forEach((a,ai)=>{for(const [w,P] of a[1]){ const txt=P.map(([p,idx])=>p+' '+idx.map(r=>D.rules[r]).join(' ')).join(' '); if(strip(w).includes(nq)||strip(txt).includes(nq)){n++; if(out.length<400) out.push([si+1,ai+1,w,P]);}}}));
+  $('#view').innerHTML=`<div class="shead"><div><h2>نتائج البحث</h2><div class="meta">«${esc(q)}» · ${n} موضع${n>400?' (يُعرض أول 400)':''}</div></div><button class="tbtn" type="button" id="back">رجوع إلى سورة ${D.suras[cur-1][0]}</button></div>
+   <div class="res">${out.map(([s,a,w,P])=>`<a class="ri" href="#s${s}-a${a}"><div class="ref">${D.suras[s-1][0]} ${a}</div><div>${(lineBody(w,P,false)||[""])[0]}</div></a>`).join('')||'<p class="empty">لا نتائج. جرّب كلمة دون تشكيل، أو اسم حكم مثل: إخفاء شفوي.</p>'}</div>`;
+  $('#back').onclick=()=>{$('#q').value=''; render();}; scrollTo(0,0);
+}
+/* اقتراح تعديل المحتوى: يُرسل إلى بريد صاحب المشروع عبر خدمة Web3Forms.
+   المفتاح التالي يُعرض في الصفحة بطبيعته، ولا يكشف البريد نفسه. */
+const W3F_KEY='';
+const sugDlg=$('#sugDlg'); let sugAt=null;
+const plain=h=>{const d=document.createElement('div'); d.innerHTML=h; return d.textContent;};
+function ayahText(s,a){
+  const A=D.ay[s-1][a-1];
+  const rules=A[1].map(([w,P])=>{const b=lineBody(w,P,false); return b?'• '+plain(b[0]):'';}).filter(Boolean).join('\n');
+  return rules+(A[2]?'\n\nالهامش:\n'+fillNotes(A[2]):'');
+}
+function sugShow(id){for(const f of ['sugIntro','sugForm','sugDone']) $('#'+f).hidden=f!==id;}
+$('#view').addEventListener('click',e=>{
+  const b=e.target.closest('.sug'); if(!b) return;
+  const s=+b.dataset.s,a=+b.dataset.a; sugAt={s,a};
+  const ref=`سورة ${D.suras[s-1][0]}، الآية ${a}`;
+  for(const id of ['sugRef1','sugRef2']) $('#'+id).innerHTML=`${ref}<span class="qa">${esc(D.ay[s-1][a-1][0])}</span>`;
+  $('#sugRef3').textContent=ref;
+  $('#sugErr').hidden=true; sugShow('sugIntro'); sugDlg.showModal(); $('#sugGo').focus();
+});
+$('#sugGo').onclick=()=>{sugShow('sugForm'); $('#sugForm [name=name]').focus();};
+$('#sugCancel').onclick=()=>sugDlg.close();
+$('#sugForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target, err=$('#sugErr'), btn=$('#sugSend');
+  const v=k=>f.elements[k].value.trim();
+  const miss=[['name','الاسم الحقيقي'],['degree','الدرجة العلمية في الإقراء'],['comment','التعليق']].filter(([k])=>!v(k));
+  if(miss.length){err.textContent='يُرجى كتابة: '+miss.map(m=>m[1]).join('، ')+'.'; err.hidden=false; f.elements[miss[0][0]].focus(); return;}
+  if(v('website')){sugShow('sugDone'); return;}
+  if(!W3F_KEY){err.textContent='الإرسال لم يُفعَّل بعد في هذه النسخة من الموقع.'; err.hidden=false; return;}
+  const {s,a}=sugAt, ref=`${D.suras[s-1][0]} ${a}`;
+  const link=location.href.split('#')[0]+`#s${s}-a${a}`;
+  btn.disabled=true; btn.textContent='جارٍ الإرسال…'; err.hidden=true;
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+      access_key:W3F_KEY, subject:`المفصل: اقتراح على ${ref} من ${v('name')}`, from_name:'المفصل في تجويد كلام الله المنزل',
+      'الآية':ref, 'رابط الآية':link, 'الاسم':v('name'), 'الدرجة في الإقراء':v('degree'), 'التعليق':v('comment'),
+      'وسيلة التواصل':v('contact')||'لم تُذكر', 'نص الآية':D.ay[s-1][a-1][0], 'المحتوى الحالي للآية':ayahText(s,a), botcheck:''
+    })});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.success) throw new Error(j.message||r.status);
+    f.elements.comment.value=''; sugShow('sugDone');
+  }catch(x){
+    err.textContent='تعذّر الإرسال الآن، وتعليقك ما زال محفوظًا في النموذج. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.'; err.hidden=false;
+  }finally{btn.disabled=false; btn.textContent='إرسال الاقتراح';}
+});
+function route(){const m=location.hash.match(/^#s(\d+)(?:-a(\d+))?$/); if(m) cur=Math.min(114,Math.max(1,+m[1])); render();}
+addEventListener('hashchange',route);
+$('#suraSel').innerHTML=D.suras.map((s,i)=>`<option value="${i+1}">${i+1}. ${s[0]}</option>`).join('');
+route();
+</script>
+</body>
+</html>
