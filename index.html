@@ -368,7 +368,7 @@ function ayahText(s,a){
   const A=D.ay[s-1][a-1];
   const H=hmItems(A), top=fnTxt(fnAt(H,-1));
   const rules=A[1].map(([w,P],j)=>{const b=lineBody(w,P,false); return b?'• '+plain(b[0])+fnTxt(fnAt(H,j)):'';}).filter(Boolean).join('\n');
-  return (top?'انظر الهامش'+top+'\n':'')+rules+(H.length?'\n\nالهامش:\n'+H.map(o=>'('+fnD(o.n)+') '+o.t).join('\n'):'');
+  return toAr((top?'انظر الهامش'+top+'\n':'')+rules+(H.length?'\n\nالهامش:\n'+H.map(o=>'('+fnD(o.n)+') '+o.t).join('\n'):''));
 }
 function sugShow(id){for(const f of ['sugIntro','sugForm','sugDone']) $('#'+f).hidden=f!==id;}
 $('#view').addEventListener('click',e=>{
@@ -482,6 +482,18 @@ $('#conForm').addEventListener('submit',async e=>{
 if(new URLSearchParams(location.search).has('contact')) setTimeout(conOpen,0);
 function route(){const m=location.hash.match(/^#s(\d+)(?:-a(\d+))?$/); if(m) cur=Math.min(114,Math.max(1,+m[1])); render();}
 addEventListener('hashchange',route);
+/* الأرقام العربية (٠١٢٣…) في كل ما يُعرض في الصفحة، ومنه القوائم المنسدلة للسور والآيات؛ إلا الروابط فتبقى كما هي لتعمل */
+const toAr=s=>s.replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function arDigits(root){
+  if(root.nodeType===3){ if(/[0-9]/.test(root.data)&&!/https?:|www\.|@/.test(root.data)&&!(root.parentElement&&root.parentElement.closest('script,style,textarea'))) root.data=toAr(root.data); return; }
+  if(root.nodeType!==1||root.closest('script,style,textarea')) return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), L=[];
+  while(w.nextNode()){const n=w.currentNode; if(/[0-9]/.test(n.data)&&!/https?:|www\.|@/.test(n.data)&&!n.parentElement.closest('script,style,textarea')) L.push(n);}
+  for(const n of L) n.data=toAr(n.data);
+}
+arDigits(document.body);
+new MutationObserver(ms=>{for(const m of ms){ if(m.type==='characterData') arDigits(m.target); else m.addedNodes.forEach(arDigits); }})
+  .observe(document.body,{childList:true,subtree:true,characterData:true});
 /* التنقل بين الرقم في النص وبنده في الهامش دون تغيير رابط الصفحة */
 $('#view').addEventListener('click',e=>{
   const l=e.target.closest('a.fnl,a.fnn'); if(!l) return;
