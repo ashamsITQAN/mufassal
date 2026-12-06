@@ -396,6 +396,10 @@ function renderSearch(q){
 /* اقتراح تعديل المحتوى: يُرسل إلى بريد صاحب المشروع عبر خدمة Web3Forms.
    المفتاح التالي يُعرض في الصفحة بطبيعته، ولا يكشف البريد نفسه. */
 const W3F_KEY='ae227891-5b1f-4e4f-af08-d65745b8c56a';
+/* ويُحفظ البلاغ والاقتراح أيضًا في صفحة المعدّ الخاصة (عامل Cloudflare في /_report). يكفي نجاح أحد الطريقين. */
+const saveInbox=o=>fetch('/_report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(r=>r.json()).then(j=>{if(!j.ok) throw new Error('inbox');});
+const mailW3F=o=>fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)}).then(async r=>{const j=await r.json().catch(()=>({})); if(!r.ok||!j.success) throw new Error(j.message||r.status);});
+const sendBoth=async(mail,box)=>{const R=await Promise.allSettled([mailW3F(mail),saveInbox(box)]); if(!R.some(x=>x.status==='fulfilled')) throw new Error('send');};
 const sugDlg=$('#sugDlg'); let sugAt=null;
 const plain=h=>{const d=document.createElement('div'); d.innerHTML=h; return d.textContent;};
 function ayahText(s,a){
@@ -427,13 +431,11 @@ $('#sugForm').addEventListener('submit',async e=>{
   const link=location.href.split('#')[0]+`#s${s}-a${a}`;
   btn.disabled=true; btn.textContent='جارٍ الإرسال…'; err.hidden=true;
   try{
-    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+    await sendBoth({
       access_key:W3F_KEY, subject:`المفصل: اقتراح على ${ref} من ${v('name')}`, from_name:'المفصل في تجويد كلام الله المنزل',
       'الآية':ref, 'رابط الآية':link, 'الاسم':v('name'), 'الدرجة في الإقراء':v('degree'), 'التعليق':v('comment'),
       'وسيلة التواصل':v('contact')||'لم تُذكر', 'نص الآية':D.ay[s-1][a-1][0], 'المحتوى الحالي للآية':ayahText(s,a), botcheck:''
-    })});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||!j.success) throw new Error(j.message||r.status);
+    },{type:'suggestion', surah:s, ayah:a, ref, detail:v('comment'), name:v('name'), degree:v('degree'), contact:v('contact')});
     f.elements.comment.value=''; sugShow('sugDone');
   }catch(x){
     err.textContent='تعذّر الإرسال الآن، وتعليقك ما زال محفوظًا في النموذج. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.'; err.hidden=false;
@@ -460,13 +462,11 @@ $('#repForm').addEventListener('submit',async e=>{
   const link=location.href.split('#')[0]+`#s${s}-a${a}`;
   btn.disabled=true; btn.textContent='جارٍ الإرسال…'; err.hidden=true;
   try{
-    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+    await sendBoth({
       access_key:W3F_KEY, subject:`المفصل: بلاغ عن خطأ ${v('kind')} — ${ref}`, from_name:'المفصل في تجويد كلام الله المنزل',
       'الآية':ref, 'رابط الآية':link, 'نوع الخطأ':v('kind'), 'وصف الخطأ':v('detail'), 'الاسم':v('name')||'لم يُذكر',
       'وسيلة التواصل':v('contact')||'لم تُذكر', 'المتصفح':navigator.userAgent, 'نص الآية':D.ay[s-1][a-1][0], 'المحتوى الحالي للآية':ayahText(s,a), botcheck:''
-    })});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||!j.success) throw new Error(j.message||r.status);
+    },{type:'report', surah:s, ayah:a, ref, kind:v('kind'), detail:v('detail'), name:v('name'), contact:v('contact')});
     done(); track('report',s,a);
   }catch(x){
     err.textContent='تعذّر الإرسال الآن، وما كتبته ما زال في النموذج. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.'; err.hidden=false;
