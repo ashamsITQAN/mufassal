@@ -142,6 +142,11 @@ a.tbtn.work{text-decoration:none;color:var(--accent);white-space:nowrap}
 .hm{border-top:1px dashed var(--line);padding:8px 16px 12px;font-size:13.5px;color:var(--muted);white-space:pre-wrap;line-height:1.85}
 .hm h3{font-size:11.5px;color:var(--muted);margin:0 0 4px;font-weight:700}
 .hm b{color:var(--hl);font-weight:600}
+.hm{white-space:normal}
+.hm .fi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;margin:0 0 5px}
+.hm .fnn,sup.fn{color:var(--accent);font-weight:700;font-family:var(--f-body)}
+.hm .fnn{min-width:1.6em;height:1.6em;line-height:1.6em;border:1px solid var(--accent);border-radius:50%;text-align:center;font-size:11.5px}
+sup.fn{font-size:.85em;margin-inline-start:3px;vertical-align:super;line-height:0}
 .ayjump{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .ayjump select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:3px 6px;color:var(--ink);font:inherit}
 
@@ -265,20 +270,39 @@ const CATS={nun:'النون الساكنة والتنوين',mim:'الميم ا�
 const ORDER=Object.keys(CATS);
 const NOTES={"N1": "ودرجات التفخيم خمس مراتب: المرتبة الأولى المفتوح الذي بعده ألف مثل {قَالَ}، والثانية المفتوح الذي ليس بعده ألف مثل {خَلَقَ}، والثالثة المضموم مثل {قُلْ}، والرابعة الساكن، ويُلحق بحركة ما قبله: فبعد الفتح كالمفتوح مثل {يَقْطَعُونَ}، وبعد الضم كالمضموم مثل {يُخْرِجُ}، وبعد الكسر كالمكسور مثل {إِخْرَاجٍ}، والخامسة المكسور مثل {قِيلَ}، وهي أدنى مراتب التفخيم.", "N2": "حروف الاستعلاء سبعة يجمعها قولهم: (خُصَّ ضَغْطٍ قِظْ)، وهي: الخاء والصاد والضاد والغين والطاء والقاف والظاء. والاستعلاء لغةً: الارتفاع، واصطلاحًا: ارتفاع أقصى اللسان إلى الحنك الأعلى عند النطق بالحرف، فيخرج الحرف مفخمًا ممتلئًا صوته في الفم، وحروفه مفخمة دائمًا على اختلاف مراتبها.", "N3": "حروف الاستفال ما عدا حروف الاستعلاء السبعة، وهي اثنان وعشرون حرفًا. والاستفال لغةً: الانخفاض، واصطلاحًا: انخفاض أقصى اللسان عن الحنك الأعلى عند النطق بالحرف، فيخرج الحرف مرققًا، وحروفه مرققة دائمًا إلا الراء ولام اسم الجلالة في أحوال تفخيمهما، والألف تتبع ما قبلها تفخيمًا وترقيقًا.", "N4": "المد اللازم الكلمي المثقل: أن يقع بعد حرف المد في كلمة واحدة حرف مشدد، مثل {الْحَاقَّةُ} و{دَابَّةٍ}، وسُمي لازمًا للزوم سببه وصلًا ووقفًا ولزوم مده ست حركات عند جميع القراء، وكلميًا لاجتماع حرف المد والحرف المشدد في كلمة واحدة، ومثقلًا لأن الساكن فيه مدغم فيما بعده فيُنطق الحرف مشددًا.", "N5": "المد اللازم الكلمي المخفف: أن يقع بعد حرف المد في كلمة واحدة حرف ساكن سكونًا أصليًا غير مدغم، ويُمد ست حركات، وسُمي مخففًا لخفة النطق بالساكن لعدم إدغامه، ولم يرد في رواية حفص إلا في كلمة {آلْآنَ} في موضعي سورة يونس [51، 91] على وجه الإبدال.", "N6": "الهمس لغةً: الخفاء، واصطلاحًا: جريان النفس عند النطق بالحرف لضعف الاعتماد على مخرجه، وحروفه عشرة يجمعها قولهم: (فَحَثَّهُ شَخْصٌ سَكَتَ)، وهي: الفاء والحاء والثاء والهاء والشين والخاء والصاد والسين والكاف والتاء، وتتأكد مراعاة الهمس فيها إذا سكنت، وأقواها همسًا الكاف والتاء لأنهما من الحروف الشديدة، فيُحذر من قلقلتهما.", "N7": "المثلان: حرفان اتفقا مخرجًا وصفةً، كالميم مع الميم والنون مع النون والتاء مع التاء، وهما ثلاثة أقسام: الصغير: أن يسكن الأول ويتحرك الثاني، مثل {اضْرِبْ بِعَصَاكَ}، وحكمه وجوب الإدغام، إلا إذا كان الأول حرف مد فيجب إظهاره، مثل {فِي يَوْمٍ} و{قَالُوا وَهُمْ}، والكبير: أن يتحرك الحرفان معًا، مثل {قِيلَ لَهُمْ}، وحكمه الإظهار في رواية حفص، والمطلق: أن يتحرك الأول ويسكن الثاني، مثل {مَا نَنْسَخْ}، وحكمه وجوب الإظهار.", "N8": "المتجانسان: حرفان اتفقا مخرجًا واختلفا صفةً، كالدال والتاء والطاء، والذال والثاء والظاء، والباء والميم. والصغير منهما أن يسكن الأول ويتحرك الثاني، ويُدغم في رواية حفص في مواضع محصورة: الدال في التاء مثل {قَدْ تَبَيَّنَ}، والتاء في الدال مثل {أَثْقَلَتْ دَعَوَا}، والتاء في الطاء مثل {وَدَّتْ طَائِفَةٌ}، والذال في الظاء مثل {إِذْ ظَلَمُوا}، والثاء في الذال في {يَلْهَثْ ذَلِكَ}، والباء في الميم في {ارْكَبْ مَعَنَا}، وكلها إدغام كامل إلا الطاء في التاء مثل {بَسَطْتَ}، فإدغامها ناقص تبقى معه صفة الإطباق.", "N9": "المتقاربان: حرفان تقاربا مخرجًا أو صفةً أو فيهما معًا. والصغير منهما أن يسكن الأول ويتحرك الثاني، ويُدغم في رواية حفص: اللام الساكنة في الراء مثل {قُلْ رَبِّ} و{بَلْ رَفَعَهُ} إلا في {بَلْ رَانَ} لسكت حفص على اللام، والقاف في الكاف في {أَلَمْ نَخْلُقْكُمْ}، والأرجح فيه الإدغام الكامل."};
 const fillNotes=h=>h.replace(/\[\[(N\d)\]\]/g,(_,k)=>NOTES[k]);
-/* إخفاء لا حذف: «مراتب التفخيم في الآية» وسطورها، وتعريف مراتب التفخيم (N1)، لا تُعرض في الهامش ولا في النص المنسوخ ولا في PDF، والبيانات كما هي */
+/* إخفاء لا حذف: «مراتب التفخيم في الآية» وسطورها، وتعريف مراتب التفخيم (N1)، لا تُعرض في الهامش ولا في النص المنسوخ ولا في PDF، والبيانات كما هي (انظر hmItems) */
 const HIDE_NOTES=new Set(['N1']);
-function hmOf(m){
-  if(!m) return '';
+/* أرقام الهوامش: كل بند في الهامش يأخذ رقمًا، والرقم نفسه يوضع في سطر الحكم الذي يتعلق به:
+   التعريف (N2…N9) عند أول سطر فيه مصطلحه، وتنبيه الكلمة وتحذير ضم الشفتين عند سطر الكلمة،
+   والتنبيه العام للآية عند عنوان «أحكام التجويد الواردة في الآية». */
+const NOTE_TERM={N2:'الاستعلاء',N3:'الاستفال',N6:'همس',N7:'مثلين',N8:'متجانسين',N9:'متقاربين',N4:'مد لازم كلمي مثقل',N5:'مد لازم كلمي مخفف'};
+const fnD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function hmItems(A){
+  if(!A[2]) return [];
+  const L=A[1].map(([w,P])=>[strip(w),P.map(([p,idx])=>p+' '+idx.map(r=>D.rules[r]).join(' ')).join(' ')]);
   const out=[]; let inT=false;
-  for(const x of m.split('\n')){
+  for(const x of A[2].split('\n')){
+    if(!x.trim()) continue;
     if(x==='مراتب التفخيم في الآية:'){inT=true; continue;}
     if(inT&&/^\{[^}]*\}: .*المرتبة/.test(x)) continue;
     inT=false;
-    const n=x.match(/^\[\[(N\d+)\]\]$/); if(n&&HIDE_NOTES.has(n[1])) continue;
-    out.push(x);
+    const n=x.match(/^\[\[(N\d+)\]\]$/);
+    if(n&&HIDE_NOTES.has(n[1])) continue;
+    let at=-1;
+    if(n){const term=NOTE_TERM[n[1]]; if(term) at=L.findIndex(l=>l[1].includes(term));}
+    else if(!x.startsWith('تنبيه: ')){
+      const ws=(x.startsWith('يُحذر من ضم الشفتين')?[...x.matchAll(/\{([^}]*)\}/g)].map(g=>g[1]):[(x.match(/^\{([^}]*)\}: /)||[])[1]]).filter(Boolean).map(strip);
+      if(ws.length) at=L.findIndex(l=>ws.some(w=>l[0].includes(w)));
+    }
+    out.push({t:fillNotes(x),at,i:out.length});
   }
-  const r=out.join('\n').trim(); return r?fillNotes(r):'';
+  out.sort((a,b)=>a.at-b.at||a.i-b.i); out.forEach((o,k)=>o.n=k+1);
+  return out;
 }
+const fnAt=(H,at)=>H.filter(o=>o.at===at).map(o=>o.n);
+const fnSup=ns=>ns.length?`<sup class="fn" title="انظر الهامش رقم ${ns.map(fnD).join(' و')}">${ns.map(fnD).join('، ')}</sup>`:'';
+const fnTxt=ns=>ns.length?' ('+ns.map(fnD).join('، ')+')':'';
+const hmHtml=H=>H.length?`<div class="hm"><h3>الهامش</h3>${H.map(o=>`<p class="fi"><span class="fnn">${fnD(o.n)}</span><span>${braces(o.t)}</span></p>`).join('')}</div>`:'';
 
 const D=window.MUFASSAL_DATA;
 let cur=1, off=new Set();
@@ -300,8 +324,8 @@ $('#sf').addEventListener('submit',e=>{e.preventDefault(); const v=$('#q').value
 function counts(s){const c={}; for(const a of D.ay[s-1]) for(const [,P] of a[1]) for(const [,idx] of P) for(const r of idx){const k=D.cats[r]; c[k]=(c[k]||0)+1;} return c;}
 function segs(P,filt){const out=[];let k0=null;for(const [pre,idx] of P){const ts=idx.filter(r=>!filt||!off.has(D.cats[r]));if(!ts.length)continue;if(!k0)k0=D.cats[ts[0]];out.push(braces(pre)+ts.map((r,i)=>{const t=D.rules[r];return (i?(/^(?:\u0627\u0644\u0631\u0627\u0621 \u0645|\u064a\u064e\u062d\u0652\u0630\u0631|[\u064a\u062a]\u064f|\u064a\u062c\u0648\u0632|\u062a\u0633\u0642\u0637|\u062a\u062b\u0628\u062a|\u064a\u062c\u0628|\u0639\u0646\u062f \u0627\u0644\u0648\u0642\u0641|\u0625\u0630\u0627 \u0648\u0642\u0641|\u0627\u0644\u0648\u0642\u0641 \u0639\u0644\u064a\u0647\u0627|\u064a\u0646\u0628\u063a\u064a|\u064a\u062d\u0630\u0631 \u0627\u0644\u0642\u0627\u0631\u0626|\u064a\u0644\u0627\u062d\u0638|\u064a\u062a\u0646\u0628\u0647)/.test(t)?' \u0648':'\u060C \u062B\u0645 '):'')+braces(t);}).join(''));}return [out,k0];}
 function lineBody(w,P,filt){const [s,k]=segs(P,filt);if(!s.length)return null;return [`${w?`<span class="w">${esc(w)}</span>: `:''}${s.map((x,i)=>(i?(/^\u062B\u0645/.test(x)?'\u060C ':' '):'')+x).join('')}.`,k];}
-function rulesHtml(items){
-  const li=items.map(([w,P])=>{const b=lineBody(w,P,true);return b?`<li style="--cc:var(--c-${b[1]})"><span class="dot" title="${CATS[b[1]]}"></span><span>${b[0]}</span></li>`:'';}).join('');
+function rulesHtml(items,H){
+  const li=items.map(([w,P],j)=>{const b=lineBody(w,P,true);return b?`<li style="--cc:var(--c-${b[1]})"><span class="dot" title="${CATS[b[1]]}"></span><span>${b[0]}${fnSup(fnAt(H||[],j))}</span></li>`:'';}).join('');
   return li?`<ul class="rl">${li}</ul>`:'<p class="empty">لا أحكام ظاهرة ضمن التصنيفات المختارة.</p>';
 }
 function render(){
@@ -311,7 +335,7 @@ function render(){
   $('#view').innerHTML=`<div class="shead"><div><h2>سورة ${S[0]}</h2><div class="meta">رقم ${s} · ${S[1]} آية · ${Object.values(c).reduce((x,y)=>x+y,0)} حكم</div><label class="ayjump">الآية <select id="ayaSel" aria-label="انتقل إلى الآية">${Array.from({length:S[1]},(_,i)=>`<option value="${i+1}"${i+1===ta?' selected':''}>${i+1}</option>`).join('')}</select></label></div><div class="legend" id="legend">${legend}</div></div>
    <div class="note"><p>هذه الأحكام مستخرجة آليًا من ضبط المصحف على منهج كتاب «أحكام التجويد في كلمات العزيز الحميد» للشيخ أحمد الطويل، وليست من كلامه.</p>
    <p>القراءة المفترضة: الوصل داخل الآية والوقف على رأسها، مع ذكر ما يتغير عند الوقف على علامات الوقف. الكلمات بين الأقواس بالرسم الإملائي.</p></div>
-   ${D.ay[s-1].map((a,i)=>`<article class="ay${i+1===ta?' target':''}" id="s${s}-a${i+1}"><div class="ayt"><a class="num" href="#s${s}-a${i+1}" title="رابط الآية">${i+1}</a><div class="qt">${esc(a[0])}</div></div><div class="col"><div class="colh"><h3>أحكام التجويد الواردة في الآية</h3><div class="btns"><button class="sug shr" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button><button class="sug" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>اقترح تعديل المحتوى</button></div></div>${rulesHtml(a[1])}</div>${(h=>h?`<div class="hm"><h3>الهامش</h3>${braces(h)}</div>`:'')(hmOf(a[2]))}</article>`).join('')}`;
+   ${D.ay[s-1].map((a,i)=>{const H=hmItems(a); return `<article class="ay${i+1===ta?' target':''}" id="s${s}-a${i+1}"><div class="ayt"><a class="num" href="#s${s}-a${i+1}" title="رابط الآية">${i+1}</a><div class="qt">${esc(a[0])}</div></div><div class="col"><div class="colh"><h3>أحكام التجويد الواردة في الآية${fnSup(fnAt(H,-1))}</h3><div class="btns"><button class="sug shr" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button><button class="sug" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>اقترح تعديل المحتوى</button></div></div>${rulesHtml(a[1],H)}</div>${hmHtml(H)}</article>`;}).join('')}`;
   $('#ayaSel').onchange=e=>{location.hash=`s${s}-a${e.target.value}`;};
   $('#legend').onclick=e=>{const b=e.target.closest('.chip'); if(!b) return; const k=b.dataset.k; off.has(k)?off.delete(k):off.add(k); const y=scrollY; render(); scrollTo(0,y);};
   sideList(); $('#suraSel').value=s;
@@ -331,8 +355,9 @@ const sugDlg=$('#sugDlg'); let sugAt=null;
 const plain=h=>{const d=document.createElement('div'); d.innerHTML=h; return d.textContent;};
 function ayahText(s,a){
   const A=D.ay[s-1][a-1];
-  const rules=A[1].map(([w,P])=>{const b=lineBody(w,P,false); return b?'• '+plain(b[0]):'';}).filter(Boolean).join('\n');
-  const h=hmOf(A[2]); return rules+(h?'\n\nالهامش:\n'+h:'');
+  const H=hmItems(A), top=fnTxt(fnAt(H,-1));
+  const rules=A[1].map(([w,P],j)=>{const b=lineBody(w,P,false); return b?'• '+plain(b[0])+fnTxt(fnAt(H,j)):'';}).filter(Boolean).join('\n');
+  return (top?'انظر الهامش'+top+'\n':'')+rules+(H.length?'\n\nالهامش:\n'+H.map(o=>'('+fnD(o.n)+') '+o.t).join('\n'):'');
 }
 function sugShow(id){for(const f of ['sugIntro','sugForm','sugDone']) $('#'+f).hidden=f!==id;}
 $('#view').addEventListener('click',e=>{
@@ -397,8 +422,9 @@ const pageOf=(s,a)=>{let lo=0,hi=PG.length-1;while(lo<hi){const m=(lo+hi+1)>>1,[
 function pageAyat(p){const out=[];let [s,a]=PG[p-1];const end=PG[p];while(s<=114&&!(end&&s===end[0]&&a===end[1])){out.push([s,a]);if(a<D.suras[s-1][1])a++;else{s++;a=1;}}return out;}
 function ayPrint(s,a){
   const A=D.ay[s-1][a-1];
-  const li=A[1].map(([w,P])=>{const b=lineBody(w,P,false);return b?`<li style="--cc:var(--c-${b[1]})"><span class="dot"></span><span>${b[0]}</span></li>`:'';}).join('');
-  return `<article class="ay"><div class="ayt"><span class="num">${arD(a)}</span><div class="qt">${esc(A[0])}</div></div><div class="col"><h3>أحكام التجويد الواردة في الآية</h3><ul class="rl">${li}</ul></div>${(h=>h?`<div class="hm"><h3>الهامش</h3>${braces(h)}</div>`:'')(hmOf(A[2]))}</article>`;
+  const H=hmItems(A);
+  const li=A[1].map(([w,P],j)=>{const b=lineBody(w,P,false);return b?`<li style="--cc:var(--c-${b[1]})"><span class="dot"></span><span>${b[0]}${fnSup(fnAt(H,j))}</span></li>`:'';}).join('');
+  return `<article class="ay"><div class="ayt"><span class="num">${arD(a)}</span><div class="qt">${esc(A[0])}</div></div><div class="col"><h3>أحكام التجويد الواردة في الآية${fnSup(fnAt(H,-1))}</h3><ul class="rl">${li}</ul></div>${hmHtml(H)}</article>`;
 }
 function printPdf(body,ref,link,title,ev){
   $('#printArea').innerHTML=`<div class="ph"><div><h1>المفصل في تجويد كلام الله المنزل</h1><span class="riw">برواية حفص عن عاصم</span></div><small>${BY}</small></div>
