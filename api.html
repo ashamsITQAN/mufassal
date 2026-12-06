@@ -87,6 +87,9 @@ tr:last-child td{border-bottom:0}
     <tr><td><code>all.json</code></td><td>المفصل كله في ملف واحد، نحو ٣ ميغابايت عند التنزيل (مضغوطًا).</td></tr>
   </table></div>
 
+  <h2 id="app">اذكر اسم تطبيقك في الطلب</h2>
+  <p>أضف إلى آخر كل رابط <code>?app=</code> ثم اسم تطبيقك أو موقعك بالإنجليزية، مثل <code>version.json?app=my-quran-app</code>. لا يغيّر هذا شيئًا في الملف الذي يصلك، لكنه يعرّفني بالتطبيقات التي تستعمل المفصل وعدد طلباتها، لأعرف من تصله التحديثات. ولا يُحفظ عنك أي بيان شخصي ولا عنوان IP. والمواقع التي تقرأ الواجهة من المتصفح تُعرف من عنوانها تلقائيًا.</p>
+
   <h2 id="update">طريقة التحديث (مهمة)</h2>
   <ol>
     <li>احفظ في تطبيقك <code>fingerprint</code> كل سورة نزّلتها.</li>
@@ -95,14 +98,15 @@ tr:last-child td{border-bottom:0}
   </ol>
   <p>البصمة تتغير مع أي تغيير في محتوى السورة، ولو حرفًا واحدًا، وتبقى كما هي ما دام المحتوى لم يتغير. أما <code>version</code> فرقم الإصدار المعروض في الموقع، ويزيد مع كل يوم فيه تعديل.</p>
   <pre><code>const API = 'https://almufassal.com/api/v1/';
-const v = await (await fetch(API + 'version.json', {cache: 'no-cache'})).json();
+const APP = '?app=my-quran-app';   // اسم تطبيقك
+const v = await (await fetch(API + 'version.json' + APP, {cache: 'no-cache'})).json();
 const changed = Object.keys(v.surahs).filter(s => saved[s] !== v.surahs[s]);
 if (changed.length > 20) {
-  const all = await (await fetch(API + 'all.json')).json();
+  const all = await (await fetch(API + 'all.json' + APP)).json();
   for (const s of all.surahs) store(s.surah, s.ayat, s.fingerprint);
 } else {
   for (const s of changed) {
-    const d = await (await fetch(API + `surah/${s}.json`)).json();
+    const d = await (await fetch(API + `surah/${s}.json` + APP)).json();
     store(d.surah, d.ayat, d.fingerprint);
   }
 }</code></pre>
@@ -160,6 +164,7 @@ if (changed.length > 20) {
     <p>Tajweed rulings (Hafs from Asim) for every ayah of the Qur'an as static JSON files: no key, plain <code>GET</code>, CORS open. Base URL <code>https://almufassal.com/api/v1/</code>. Files: <code>version.json</code>, <code>meta.json</code>, <code>surah/{n}.json</code>, <code>ayah/{s}/{a}.json</code>, <code>all.json</code> (about 3 MB compressed).</p>
     <p><b>Terms:</b> publishing rights are reserved for every Muslim, on the condition that your app or website takes the content from this API and keeps it updated from it, never as a frozen copy. An offline copy inside the app is fine as long as it follows the update method below whenever it is online. No permission or sign-up is needed; you are welcome to <a href="./?contact">tell the author</a> your app's name and link.</p>
     <p><b>Staying up to date (important):</b> the content is reviewed and corrected continually, and a change may touch one ayah or the whole project. Store each surah's <code>fingerprint</code>; on app start (or daily) fetch the small <code>version.json</code>, compare the per-surah fingerprints, and re-download the surahs that changed, or <code>all.json</code> when many did. A fingerprint changes whenever anything in that surah changes.</p>
+    <p><b>Name your app:</b> add <code>?app=your-app-name</code> to every request (e.g. <code>version.json?app=my-quran-app</code>). It changes nothing in the response; it lets the author know which apps use the content, so updates are known to reach them. No personal data or IP address is stored.</p>
     <p>The <code>v1</code> shape is stable: fields may be added, never removed or redefined.</p>
   </section>
 </main>
