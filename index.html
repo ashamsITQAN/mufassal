@@ -157,6 +157,9 @@ a.tbtn.work{text-decoration:none;color:var(--accent);white-space:nowrap}
   .qt{font-size:24px}
 }
 </style>
+<!-- Google Analytics: عدد الزيارات والبلاد -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RVP24E0RXB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RVP24E0RXB');</script>
 </head>
 <body>
 <header class="top">
@@ -347,7 +350,7 @@ $('#sugForm').addEventListener('submit',async e=>{
   }finally{btn.disabled=false; btn.textContent='إرسال الاقتراح';}
 });
 /* مشاركة الآية: نص، أو رابط، أو PDF من نافذة الطباعة بتنسيق الموقع نفسه */
-const track=n=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:n,title:n,event:true});}catch(_){}};
+const track=(n,s,a)=>{try{window.gtag&&gtag('event',n,{ayah:`${s}:${a}`,surah:D.suras[s-1][0]});}catch(_){}};
 const arD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const ayLink=(s,a)=>location.origin+location.pathname+`#s${s}-a${a}`;
 const SITE='المفصل في تجويد كلام الله المنزل — برواية حفص عن عاصم';
@@ -365,9 +368,9 @@ $('#view').addEventListener('click',e=>{
   $('#shrRef').innerHTML=`سورة ${D.suras[s-1][0]}، الآية ${a}<span class="qa">${esc(D.ay[s-1][a-1][0])}</span>`;
   $('#shrShare').hidden=!navigator.share; $('#shrMsg').hidden=true; shrDlg.showModal(); $('#shrCopy').focus();
 });
-$('#shrCopy').onclick=async()=>{const {s,a}=shrAt; shrSay(await copyTxt(shareText(s,a))?'✓ نُسخ نص الآية وأحكامها، فالصقه حيث شئت.':'تعذّر النسخ في هذا المتصفح.'); track('share-copy');};
-$('#shrLink').onclick=async()=>{const {s,a}=shrAt; shrSay(await copyTxt(ayLink(s,a))?'✓ نُسخ رابط الآية.':'تعذّر النسخ في هذا المتصفح.'); track('share-link');};
-$('#shrShare').onclick=async()=>{const {s,a}=shrAt; try{await navigator.share({title:`${D.suras[s-1][0]} ${a} — المفصل`,text:shareText(s,a)}); track('share-native');}catch(_){}};
+$('#shrCopy').onclick=async()=>{const {s,a}=shrAt; shrSay(await copyTxt(shareText(s,a))?'✓ نُسخ نص الآية وأحكامها، فالصقه حيث شئت.':'تعذّر النسخ في هذا المتصفح.'); track('share-copy',s,a);};
+$('#shrLink').onclick=async()=>{const {s,a}=shrAt; shrSay(await copyTxt(ayLink(s,a))?'✓ نُسخ رابط الآية.':'تعذّر النسخ في هذا المتصفح.'); track('share-link',s,a);};
+$('#shrShare').onclick=async()=>{const {s,a}=shrAt; try{await navigator.share({title:`${D.suras[s-1][0]} ${a} — المفصل`,text:shareText(s,a)}); track('share-native',s,a);}catch(_){}};
 $('#shrPdf').onclick=()=>{
   const {s,a}=shrAt, A=D.ay[s-1][a-1];
   const li=A[1].map(([w,P])=>{const b=lineBody(w,P,false);return b?`<li style="--cc:var(--c-${b[1]})"><span class="dot"></span><span>${b[0]}</span></li>`:'';}).join('');
@@ -379,7 +382,7 @@ $('#shrPdf').onclick=()=>{
   shrDlg.close(); document.body.classList.add('printing');
   const done=()=>{document.body.classList.remove('printing'); document.title=t0; removeEventListener('afterprint',done);};
   addEventListener('afterprint',done);
-  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{track('share-pdf'); print();});
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{track('share-pdf',s,a); print();});
 };
 /* تواصل معي: لطلب نشر المحتوى، عبر الخدمة نفسها */
 const conDlg=$('#conDlg');
