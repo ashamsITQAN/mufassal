@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="أحمد محمود شمس">
-<meta name="copyright" content="حقوق النشر محفوظة لكل مسلم، بشرط التواصل مع المعدّ أحمد محمود شمس قبل النشر.">
+<meta name="copyright" content="حقوق النشر محفوظة لكل مسلم، بشرط أن يؤخذ المحتوى من واجهة المطورين (API) ليصل كل تحديث إلى من ينشره.">
 <meta name="robots" content="noai, noimageai">
 <title>المفصل في تجويد كلام الله المنزل — برواية حفص عن عاصم</title>
 <meta name="description" content="أحكام التجويد مفصّلة لكل آية من آيات المصحف الشريف برواية حفص عن عاصم. إعداد: أحمد محمود شمس، معلّم قرآن برواية حفص عن عاصم.">
@@ -200,7 +200,7 @@ sup.fn{font-size:.85em;margin-inline-start:3px;vertical-align:super;line-height:
 <footer class="foot">
   إعداد: أحمد محمود شمس، معلّم قرآن برواية حفص عن عاصم · <a href="work.html">عملي في هذا المشروع</a> · <a href="api.html">واجهة المطورين (API)</a><br>
   <b>حقوق النشر محفوظة لكل مسلم.</b><br>
-  ومن أراد نشر محتوى «المفصل في تجويد كلام الله المنزل» أو استعماله في موقع أو تطبيق أو عمل آخر، فليتواصل معي قبل ذلك؛ لضمان وصول الإصلاحات والتعديلات والتحديثات إليه. <button class="linkbtn" type="button" id="contactOpen">تواصل معي</button>
+  ومن أراد نشر محتوى «المفصل في تجويد كلام الله المنزل» في موقع أو تطبيق، فليأخذه من <a href="api.html">واجهة المطورين (API)</a> ويحدّثه منها، لا أن ينسخه نسخة ثابتة؛ لتصل الإصلاحات والتعديلات والتحديثات إلى مستخدميه. ولنشره في كتاب أو عمل آخر، أو لأي سؤال: <button class="linkbtn" type="button" id="contactOpen">تواصل معي</button>
 </footer>
 <dialog class="dlg" id="sugDlg" aria-labelledby="sugTitle">
   <form id="sugIntro" method="dialog">
@@ -256,7 +256,7 @@ sup.fn{font-size:.85em;margin-inline-start:3px;vertical-align:super;line-height:
 <dialog class="dlg" id="conDlg" aria-labelledby="conTitle">
   <form id="conForm" novalidate>
     <h2 id="conTitle">تواصل معي</h2>
-    <p>من أراد نشر محتوى المفصل أو استعماله في موقع أو تطبيق أو عمل آخر، فليكتب لي هنا؛ لأتواصل معه وتصله الإصلاحات والتعديلات والتحديثات.</p>
+    <p>لنشر المحتوى في موقع أو تطبيق: خذه من <a href="api.html">واجهة المطورين (API)</a>، فبها تصلك التحديثات تلقائيًا. ولنشره في كتاب أو عمل آخر، أو لأي سؤال، اكتب لي هنا.</p>
     <label>الاسم <input name="name" required autocomplete="name" maxlength="120"></label>
     <label>وسيلة للتواصل معك <small>بريد أو هاتف، لأرجع إليك</small><input name="contact" required maxlength="200"></label>
     <label>أين تريد نشر المحتوى؟ <small>اختياري: اسم الموقع أو التطبيق أو العمل ورابطه</small><input name="where" maxlength="300"></label>
@@ -440,7 +440,7 @@ function ayPrint(s,a){
 function printPdf(body,ref,link,title,ev){
   $('#printArea').innerHTML=`<div class="ph"><div><h1>المفصل في تجويد كلام الله المنزل</h1><span class="riw">برواية حفص عن عاصم</span></div><small>${BY}</small></div>
     <p class="ref">${ref}</p>${body}
-    <div class="pf">${link}<br>حقوق النشر محفوظة لكل مسلم، ومن أراد نشر المحتوى فليتواصل مع المعدّ لضمان وصول الإصلاحات والتحديثات إليه.</div>`;
+    <div class="pf">${link}<br>حقوق النشر محفوظة لكل مسلم، ومن أراد نشر المحتوى فليأخذه من واجهة المطورين: almufassal.com/api.html لتصله الإصلاحات والتحديثات.</div>`;
   const t0=document.title; document.title=title;
   shrDlg.close(); document.body.classList.add('printing');
   const done=()=>{document.body.classList.remove('printing'); document.title=t0; removeEventListener('afterprint',done);};

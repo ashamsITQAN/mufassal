@@ -6,7 +6,7 @@
 <title>واجهة المطورين — المفصل في تجويد كلام الله المنزل</title>
 <meta name="description" content="واجهة بسيطة مفتوحة (ملفات JSON) لاستعمال أحكام «المفصل في تجويد كلام الله المنزل» في التطبيقات القرآنية، مع آلية لمعرفة التحديثات.">
 <meta name="author" content="أحمد محمود شمس">
-<meta name="copyright" content="حقوق النشر محفوظة لكل مسلم، بشرط التواصل مع المعدّ أحمد محمود شمس قبل النشر.">
+<meta name="copyright" content="حقوق النشر محفوظة لكل مسلم، بشرط أن يؤخذ المحتوى من واجهة المطورين (API) ليصل كل تحديث إلى من ينشره.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="المفصل في تجويد كلام الله المنزل">
@@ -70,8 +70,9 @@ tr:last-child td{border-bottom:0}
   <p class="sub">أحكام التجويد لكل آية من آيات المصحف بصيغة JSON، لاستعمالها في التطبيقات والمواقع القرآنية · <a href="#en">English</a></p>
 
   <div class="box key">
-    <p><b>قبل الاستعمال:</b> حقوق النشر محفوظة لكل مسلم. ومن أراد استعمال هذا المحتوى في تطبيق أو موقع فليتواصل معي قبل ذلك عبر <a href="./?contact">نموذج التواصل</a>، واذكر اسم تطبيقك ورابطه، لأخبرك بالتحديثات المهمة.</p>
-    <p style="margin:0"><b>والأهم:</b> المحتوى يُراجع ويُصحح باستمرار، وقد يكون التعديل في آية واحدة أو في المشروع كله. فاحرص على أن يتبع تطبيقك <a href="#update">طريقة التحديث</a> أدناه، حتى تصل الإصلاحات إلى مستخدميك.</p>
+    <p><b>شرط الاستعمال:</b> حقوق النشر محفوظة لكل مسلم، بشرط أن يأخذ تطبيقك أو موقعك المحتوى من هذه الواجهة ويحدّثه منها. المحتوى يُراجع ويُصحح باستمرار، وقد يكون التعديل في آية واحدة أو في المشروع كله، فلا تنسخه نسخة ثابتة لا تتحدث.</p>
+    <p>يجوز أن يحفظ تطبيقك نسخة عنده ليعمل بلا إنترنت، بشرط أن يتبع <a href="#update">طريقة التحديث</a> أدناه، فيفحص التحديثات ويطبّقها حين يتصل.</p>
+    <p style="margin:0">لا يلزمك أن تستأذن أو تسجّل، ويسعدني أن تخبرني باسم تطبيقك ورابطه عبر <a href="./?contact">نموذج التواصل</a>.</p>
   </div>
 
   <h2>العنوان والملفات</h2>
@@ -157,7 +158,7 @@ if (changed.length > 20) {
   <section class="en" id="en" lang="en" dir="ltr">
     <h2>English summary</h2>
     <p>Tajweed rulings (Hafs from Asim) for every ayah of the Qur'an as static JSON files: no key, plain <code>GET</code>, CORS open. Base URL <code>https://almufassal.com/api/v1/</code>. Files: <code>version.json</code>, <code>meta.json</code>, <code>surah/{n}.json</code>, <code>ayah/{s}/{a}.json</code>, <code>all.json</code> (about 3 MB compressed).</p>
-    <p><b>Terms:</b> publishing rights are reserved for every Muslim; before using this content in an app or website, please <a href="./?contact">contact the author</a> with your app's name and link, so corrections and updates reach you.</p>
+    <p><b>Terms:</b> publishing rights are reserved for every Muslim, on the condition that your app or website takes the content from this API and keeps it updated from it, never as a frozen copy. An offline copy inside the app is fine as long as it follows the update method below whenever it is online. No permission or sign-up is needed; you are welcome to <a href="./?contact">tell the author</a> your app's name and link.</p>
     <p><b>Staying up to date (important):</b> the content is reviewed and corrected continually, and a change may touch one ayah or the whole project. Store each surah's <code>fingerprint</code>; on app start (or daily) fetch the small <code>version.json</code>, compare the per-surah fingerprints, and re-download the surahs that changed, or <code>all.json</code> when many did. A fingerprint changes whenever anything in that surah changes.</p>
     <p>The <code>v1</code> shape is stable: fields may be added, never removed or redefined.</p>
   </section>
@@ -165,7 +166,7 @@ if (changed.length > 20) {
 <footer class="foot">
   إعداد: أحمد محمود شمس، معلّم قرآن برواية حفص عن عاصم<br>
   <b>حقوق النشر محفوظة لكل مسلم.</b><br>
-  ومن أراد نشر محتوى «المفصل في تجويد كلام الله المنزل» أو استعماله في موقع أو تطبيق أو عمل آخر، فليتواصل معي قبل ذلك؛ لضمان وصول الإصلاحات والتعديلات والتحديثات إليه. <a href="./?contact">تواصل معي</a>
+  ومن أراد نشر محتوى «المفصل في تجويد كلام الله المنزل» في موقع أو تطبيق، فليأخذه من <a href="api.html">واجهة المطورين (API)</a> ويحدّثه منها، لا أن ينسخه نسخة ثابتة؛ لتصل الإصلاحات والتعديلات والتحديثات إلى مستخدميه. ولنشره في كتاب أو عمل آخر، أو لأي سؤال: <a href="./?contact">تواصل معي</a>
 </footer>
 </body>
 </html>
