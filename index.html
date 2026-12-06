@@ -89,6 +89,27 @@ main{min-width:0;padding:18px 16px 60px}
 .sug{flex:none;display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 10px;cursor:pointer;font-size:12.5px;color:var(--accent)}
 .sug:hover{border-color:var(--accent)}
 .sug svg{width:14px;height:14px}
+.colh .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.shr-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.shr-acts .tbtn{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px}
+.shr-acts svg{width:16px;height:16px}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm}
+  body.printing>*:not(#printArea){display:none!important}
+  body.printing #printArea{display:block}
+  body.printing{background:#fff!important;color:#1b2622;font-size:13.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+    --bg:#fff;--surface:#fff;--ink:#1b2622;--muted:#5d6b65;--line:#cfd8d3;--soft:#eef2ef;--accent:#0f5d57;--hl:#0f5d57;
+    --c-nun:#2f8a3e;--c-mim:#b5731b;--c-madd:#c03a2b;--c-qal:#2a62b8;--c-ra:#6b4fb3;--c-lam:#8a7f2a;--c-gh:#d1621a;--c-idg:#1b8a8a;--c-wasl:#7a7a7a;--c-spec:#b0306f;--c-nutq:#4a5a8c;--c-mrtb:#8c4a2f}
+  #printArea .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid #0f5d57;padding-bottom:6px;margin-bottom:12px}
+  #printArea .ph h1{font-family:var(--f-display);font-weight:700;font-size:20pt;color:#0f5d57;margin:0;line-height:1.3}
+  #printArea .ph small{display:block;font-size:10.5pt;color:#5d6b65}
+  #printArea .ph .riw{color:#0f5d57;font-weight:700;font-size:12pt}
+  #printArea .ref{font-weight:700;color:#0f5d57;font-size:13pt;margin:0 0 4px}
+  #printArea .ay{border:1px solid #cfd8d3;border-radius:8px;break-inside:auto}
+  #printArea .qt{font-size:22pt}
+  #printArea .pf{margin-top:12px;border-top:1px solid #cfd8d3;padding-top:6px;font-size:9.5pt;color:#5d6b65;text-align:center;line-height:1.7}
+}
 dialog.dlg{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
 dialog.dlg::backdrop{background:rgba(0,0,0,.45)}
 .dlg form{display:flex;flex-direction:column;gap:12px;padding:18px 20px}
@@ -195,6 +216,22 @@ a.tbtn.work{text-decoration:none;color:var(--accent);white-space:nowrap}
     <div class="acts"><button class="tbtn pri" value="ok">إغلاق</button></div>
   </form>
 </dialog>
+<dialog class="dlg" id="shrDlg" aria-labelledby="shrTitle">
+  <form method="dialog">
+    <h2 id="shrTitle">مشاركة الآية</h2>
+    <p class="ref" id="shrRef"></p>
+    <div class="shr-acts">
+      <button class="tbtn pri" type="button" id="shrCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>نسخ النص</button>
+      <button class="tbtn" type="button" id="shrShare" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة النص…</button>
+      <button class="tbtn" type="button" id="shrPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M12 18v-6M9 15l3 3 3-3"/></svg>ملف PDF</button>
+      <button class="tbtn" type="button" id="shrLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>نسخ رابط الآية</button>
+    </div>
+    <p class="ref">ملف PDF: تفتح نافذة الطباعة، فاختر منها «حفظ بصيغة PDF».</p>
+    <p class="msg" id="shrMsg" role="status" hidden></p>
+    <div class="acts"><button class="tbtn" value="close">إغلاق</button></div>
+  </form>
+</dialog>
+<div id="printArea" dir="rtl"></div>
 <dialog class="dlg" id="conDlg" aria-labelledby="conTitle">
   <form id="conForm" novalidate>
     <h2 id="conTitle">تواصل معي</h2>
@@ -251,7 +288,7 @@ function render(){
   $('#view').innerHTML=`<div class="shead"><div><h2>سورة ${S[0]}</h2><div class="meta">رقم ${s} · ${S[1]} آية · ${Object.values(c).reduce((x,y)=>x+y,0)} حكم</div><label class="ayjump">الآية <select id="ayaSel" aria-label="انتقل إلى الآية">${Array.from({length:S[1]},(_,i)=>`<option value="${i+1}"${i+1===ta?' selected':''}>${i+1}</option>`).join('')}</select></label></div><div class="legend" id="legend">${legend}</div></div>
    <div class="note"><p>هذه الأحكام مستخرجة آليًا من ضبط المصحف على منهج كتاب «أحكام التجويد في كلمات العزيز الحميد» للشيخ أحمد الطويل، وليست من كلامه.</p>
    <p>القراءة المفترضة: الوصل داخل الآية والوقف على رأسها، مع ذكر ما يتغير عند الوقف على علامات الوقف. الكلمات بين الأقواس بالرسم الإملائي.</p></div>
-   ${D.ay[s-1].map((a,i)=>`<article class="ay${i+1===ta?' target':''}" id="s${s}-a${i+1}"><div class="ayt"><a class="num" href="#s${s}-a${i+1}" title="رابط الآية">${i+1}</a><div class="qt">${esc(a[0])}</div></div><div class="col"><div class="colh"><h3>أحكام التجويد الواردة في الآية</h3><button class="sug" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>اقترح تعديل المحتوى</button></div>${rulesHtml(a[1])}</div>${a[2]?`<div class="hm"><h3>الهامش</h3>${braces(fillNotes(a[2]))}</div>`:''}</article>`).join('')}`;
+   ${D.ay[s-1].map((a,i)=>`<article class="ay${i+1===ta?' target':''}" id="s${s}-a${i+1}"><div class="ayt"><a class="num" href="#s${s}-a${i+1}" title="رابط الآية">${i+1}</a><div class="qt">${esc(a[0])}</div></div><div class="col"><div class="colh"><h3>أحكام التجويد الواردة في الآية</h3><div class="btns"><button class="sug shr" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button><button class="sug" type="button" data-s="${s}" data-a="${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>اقترح تعديل المحتوى</button></div></div>${rulesHtml(a[1])}</div>${a[2]?`<div class="hm"><h3>الهامش</h3>${braces(fillNotes(a[2]))}</div>`:''}</article>`).join('')}`;
   $('#ayaSel').onchange=e=>{location.hash=`s${s}-a${e.target.value}`;};
   $('#legend').onclick=e=>{const b=e.target.closest('.chip'); if(!b) return; const k=b.dataset.k; off.has(k)?off.delete(k):off.add(k); const y=scrollY; render(); scrollTo(0,y);};
   sideList(); $('#suraSel').value=s;
@@ -276,7 +313,7 @@ function ayahText(s,a){
 }
 function sugShow(id){for(const f of ['sugIntro','sugForm','sugDone']) $('#'+f).hidden=f!==id;}
 $('#view').addEventListener('click',e=>{
-  const b=e.target.closest('.sug'); if(!b) return;
+  const b=e.target.closest('.sug:not(.shr)'); if(!b) return;
   const s=+b.dataset.s,a=+b.dataset.a; sugAt={s,a};
   const ref=`سورة ${D.suras[s-1][0]}، الآية ${a}`;
   for(const id of ['sugRef1','sugRef2']) $('#'+id).innerHTML=`${ref}<span class="qa">${esc(D.ay[s-1][a-1][0])}</span>`;
@@ -309,6 +346,41 @@ $('#sugForm').addEventListener('submit',async e=>{
     err.textContent='تعذّر الإرسال الآن، وتعليقك ما زال محفوظًا في النموذج. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.'; err.hidden=false;
   }finally{btn.disabled=false; btn.textContent='إرسال الاقتراح';}
 });
+/* مشاركة الآية: نص، أو رابط، أو PDF من نافذة الطباعة بتنسيق الموقع نفسه */
+const track=n=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:n,title:n,event:true});}catch(_){}};
+const arD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const ayLink=(s,a)=>location.origin+location.pathname+`#s${s}-a${a}`;
+const SITE='المفصل في تجويد كلام الله المنزل — برواية حفص عن عاصم';
+const BY='إعداد: أحمد محمود شمس، معلّم قرآن ومجاز في رواية حفص عن عاصم';
+function shareText(s,a){
+  const A=D.ay[s-1][a-1];
+  return `﴿${A[0]}﴾ [${D.suras[s-1][0]}: ${arD(a)}]\n\nأحكام التجويد الواردة في الآية:\n${ayahText(s,a)}\n\n${SITE}\n${BY}\n${ayLink(s,a)}`;
+}
+const shrDlg=$('#shrDlg'); let shrAt=null;
+const shrSay=t=>{const m=$('#shrMsg'); m.textContent=t; m.hidden=false;};
+async function copyTxt(t){try{await navigator.clipboard.writeText(t); return true;}catch(_){const x=document.createElement('textarea'); x.value=t; document.body.appendChild(x); x.select(); let ok=false; try{ok=document.execCommand('copy');}catch(_){} x.remove(); return ok;}}
+$('#view').addEventListener('click',e=>{
+  const b=e.target.closest('.shr'); if(!b) return;
+  const s=+b.dataset.s,a=+b.dataset.a; shrAt={s,a};
+  $('#shrRef').innerHTML=`سورة ${D.suras[s-1][0]}، الآية ${a}<span class="qa">${esc(D.ay[s-1][a-1][0])}</span>`;
+  $('#shrShare').hidden=!navigator.share; $('#shrMsg').hidden=true; shrDlg.showModal(); $('#shrCopy').focus();
+});
+$('#shrCopy').onclick=async()=>{const {s,a}=shrAt; shrSay(await copyTxt(shareText(s,a))?'✓ نُسخ نص الآية وأحكامها، فالصقه حيث شئت.':'تعذّر النسخ في هذا المتصفح.'); track('share-copy');};
+$('#shrLink').onclick=async()=>{const {s,a}=shrAt; shrSay(await copyTxt(ayLink(s,a))?'✓ نُسخ رابط الآية.':'تعذّر النسخ في هذا المتصفح.'); track('share-link');};
+$('#shrShare').onclick=async()=>{const {s,a}=shrAt; try{await navigator.share({title:`${D.suras[s-1][0]} ${a} — المفصل`,text:shareText(s,a)}); track('share-native');}catch(_){}};
+$('#shrPdf').onclick=()=>{
+  const {s,a}=shrAt, A=D.ay[s-1][a-1];
+  const li=A[1].map(([w,P])=>{const b=lineBody(w,P,false);return b?`<li style="--cc:var(--c-${b[1]})"><span class="dot"></span><span>${b[0]}</span></li>`:'';}).join('');
+  $('#printArea').innerHTML=`<div class="ph"><div><h1>المفصل في تجويد كلام الله المنزل</h1><span class="riw">برواية حفص عن عاصم</span></div><small>${BY}</small></div>
+    <p class="ref">سورة ${D.suras[s-1][0]}، الآية ${arD(a)}</p>
+    <article class="ay"><div class="ayt"><span class="num">${arD(a)}</span><div class="qt">${esc(A[0])}</div></div><div class="col"><h3>أحكام التجويد الواردة في الآية</h3><ul class="rl">${li}</ul></div>${A[2]?`<div class="hm"><h3>الهامش</h3>${braces(fillNotes(A[2]))}</div>`:''}</article>
+    <div class="pf">${ayLink(s,a)}<br>حقوق النشر محفوظة لكل مسلم، ومن أراد نشر المحتوى فليتواصل مع المعدّ لضمان وصول الإصلاحات والتحديثات إليه.</div>`;
+  const t0=document.title; document.title=`المفصل - سورة ${D.suras[s-1][0]} الآية ${a}`;
+  shrDlg.close(); document.body.classList.add('printing');
+  const done=()=>{document.body.classList.remove('printing'); document.title=t0; removeEventListener('afterprint',done);};
+  addEventListener('afterprint',done);
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{track('share-pdf'); print();});
+};
 /* تواصل معي: لطلب نشر المحتوى، عبر الخدمة نفسها */
 const conDlg=$('#conDlg');
 function conOpen(){$('#conErr').hidden=true; $('#conForm').hidden=false; $('#conDone').hidden=true; conDlg.showModal(); $('#conForm [name=name]').focus();}
