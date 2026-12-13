@@ -22,6 +22,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
 <meta name="apple-mobile-web-app-title" content="المفصل">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a2220">
@@ -177,7 +178,7 @@ if (changed.length > 20) {
 </main>
 <footer class="foot">
   إعداد: أحمد محمود شمس، معلّم قرآن برواية حفص عن عاصم<br>
-  <b>حقوق النشر محفوظة لكل مسلم.</b><br>
+  <b>حقوق النشر محفوظة لكل مسلم.</b> · <a href="privacy.html">سياسة الخصوصية</a><br>
   ومن أراد نشر محتوى «المفصل في تجويد كلام الله المنزل» في موقع أو تطبيق، فليأخذه من <a href="api.html">واجهة المطورين (API)</a> ويحدّثه منها، لا أن ينسخه نسخة ثابتة؛ لتصل الإصلاحات والتعديلات والتحديثات إلى مستخدميه. ولنشره في كتاب أو عمل آخر، أو لأي سؤال: <a href="./?contact">تواصل معي</a>
 </footer>
 </body>
