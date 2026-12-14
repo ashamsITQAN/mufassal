@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.almufassal.app",
+      "sha256_cert_fingerprints": [
+        "E1:25:56:19:21:6F:54:F3:9C:2F:E2:6D:BD:4D:62:8C:4A:65:91:82:64:0A:33:EC:B2:AC:7C:B0:B9:AE:B9:C0"
+      ]
+    }
+  }
+]
