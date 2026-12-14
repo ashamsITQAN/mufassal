@@ -8,12 +8,13 @@
    يعمل هذا في الموقع وفي تطبيق أندرويد معًا، لأن التطبيق يعرض الموقع نفسه. */
 const CACHE = 'mufassal-site-v2';
 const WAIT_MS = 4000;
-// ما يُحفظ من أول زيارة: الصفحة الرئيسية وبيانات الأحكام والخطوط والأيقونات.
+// ما يُحفظ من أول زيارة: صفحات الموقع كلها وبيانات الأحكام والخطوط والأيقونات،
+// فمن فتح الموقع مرة واحدة يعمل عنده كله بلا إنترنت بعدها.
 const CORE = [
-  '/', '/offline.html', '/data/data.js', '/manifest.webmanifest',
+  '/', '/work.html', '/api.html', '/privacy.html', '/offline.html', '/data/data.js', '/manifest.webmanifest',
   '/fonts/UthmanicHafs.ttf', '/fonts/noto-naskh-400.woff2', '/fonts/noto-naskh-700.woff2',
   '/fonts/reem-kufi-500.woff2', '/fonts/reem-kufi-700.woff2',
-  '/icons/icon-192.png', '/icons/favicon-32.png', '/icons/favicon-48.png'
+  '/icons/icon-192.png', '/icons/favicon-32.png', '/icons/favicon-48.png', '/icons/apple-touch-icon.png'
 ];
 // ما لا يُحفظ أبدًا: الواجهة (api) والعدّادات والنماذج، فهي تُطلب من الشبكة كما هي.
 const SKIP = /^\/(api\/|_)/;
